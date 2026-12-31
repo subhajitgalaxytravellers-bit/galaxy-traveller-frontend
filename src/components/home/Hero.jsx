@@ -47,7 +47,7 @@ const Hero = ({ slides = [] }) => {
       <div className='overflow-hidden h-full' ref={emblaRef}>
         <div className='flex lg:h-full h-5/6'>
           {slides.map((slide, index) => (
-            <div key={index} className='flex-[0_0_100%] min-w-0 relative'>
+            <div key={index} className='flex-[0_0_100%] min-w-0 relative overflow-hidden'>
               {/* Background Image */}
               <div className='absolute inset-0 z-0'>
                 <Image
@@ -63,28 +63,33 @@ const Hero = ({ slides = [] }) => {
               {/* Content */}
               <div className='relative z-10 h-full flex items-center justify-center'>
                 <div className='container mx-auto px-4 text-center text-white'>
-                  <div className='max-w-4xl mx-auto animate-fade-in'>
-                    <p className='text-base md:text-lg font-light mb-4 opacity-90 italic'>
-                      Get unforgettable pleasure with us
-                    </p>
+                  <div className='max-w-5xl mx-auto animate-fade-in'>
+                    {/* Text, over a soft dark blur that fades out into the photo */}
+                    <div className='relative isolate mb-10'>
+                      <div aria-hidden='true' className='hero-text-shade' />
 
-                    {/* Only the first slide is the page's H1; the rest are H2s. */}
-                    {(() => {
-                      const Heading = index === 0 ? 'h1' : 'h2';
-                      return (
-                        <Heading className='font-heading text-4xl md:text-6xl lg:text-7xl font-bold mb-5 leading-tight italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
-                          {slide.title}
-                          <br />
-                          <span className='text-secondary'>{slide.subtitle}</span>
-                        </Heading>
-                      );
-                    })()}
+                      <p className='text-base md:text-lg font-light mb-4 opacity-90 italic'>
+                        Get unforgettable pleasure with us
+                      </p>
 
-                    <p className='text-base md:text-lg mb-10 opacity-90 max-w-2xl mx-auto'>
-                      {slide.description}
-                    </p>
+                      {/* Only the first slide is the page's H1; the rest are H2s. */}
+                      {(() => {
+                        const Heading = index === 0 ? 'h1' : 'h2';
+                        return (
+                          <Heading className='hero-title font-heading text-balance font-bold mb-5 leading-tight italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
+                            {slide.title}
+                            <br />
+                            <span className='text-secondary'>{slide.subtitle}</span>
+                          </Heading>
+                        );
+                      })()}
 
-                    <div className='flex flex-col sm:flex-row gap-4 justify-center'>
+                      <p className='text-base md:text-lg opacity-90 max-w-2xl mx-auto'>
+                        {slide.description}
+                      </p>
+                    </div>
+
+                    <div className='relative flex flex-col sm:flex-row gap-4 justify-center'>
                       <Button
                         onClick={() => router.push(slide.url || '/tours')}
                         size='lg'
