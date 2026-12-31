@@ -1,7 +1,8 @@
-import { getTour } from '@/lib/tours';
+import { getTour, getSimilarTours } from '@/lib/tours';
 import TourPageClient from '@/components/tour/TourDetailsClient';
 import toTourModel from '@/lib/mapTourModel'; // move mapper OUT of client
 import { notFound } from 'next/navigation';
+import { SITE_URL, absoluteImage, metaDescription, pageTitle } from '@/lib/seo';
 
 // ----------------------
 // DYNAMIC SEO
@@ -13,36 +14,34 @@ export async function generateMetadata({ params }) {
   if (!apiTour) {
     return {
       title: 'Tour Not Found',
-      description: "The tour you're looking for does not exist.",
+      robots: { index: false, follow: true },
     };
   }
 
   const seo = apiTour?.seo || {};
-  const title = seo.metaTitle || apiTour.title || 'Tour Details';
-  const description = seo.metaDescription || apiTour.brief || '';
+  const title = pageTitle(seo.metaTitle || apiTour.title, 'Tour Details');
+  const description = metaDescription(
+    seo.metaDescription || apiTour.brief || apiTour.description,
+    `${apiTour.title} tour package by Galaxy Travellers.`,
+  );
+  const image = absoluteImage(seo.metaImage || seo.shareImage || apiTour.heroImg);
+  const url = `/tour/${slug}`;
 
   return {
     title,
     description,
-    alternates: {
-      canonical: `/tour/${slug}`,
-    },
+    alternates: { canonical: url },
     openGraph: {
       title,
       description,
-      images: [
-        {
-          url: seo.shareImage || apiTour.heroImg || '/default-og.jpg',
-          width: 1200,
-          height: 630,
-        },
-      ],
+      url,
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [seo.shareImage || apiTour.heroImg || '/default-og.jpg'],
+      images: [image],
     },
   };
 }
@@ -57,7 +56,26 @@ export default async function Page({ params }) {
   if (!apiTour) return notFound();
 
   const tour = await toTourModel(apiTour); // MAP ON SERVER
-  console.log(apiTour);
+  const similar = await getSimilarTours(apiTour);
 
-  return <TourPageClient tour={tour} />;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    name: apiTour.title,
+    description: metaDescription(apiTour.seo?.metaDescription || apiTour.brief || apiTour.description),
+    image: absoluteImage(apiTour.heroImg),
+    url: `${SITE_URL}/tour/${slug}`,
+    ...(apiTour.place && { touristType: apiTour.place }),
+    provider: { '@type': 'TravelAgency', name: 'Galaxy Travellers', url: SITE_URL },
+  };
+
+  return (
+    <>
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      <TourPageClient tour={tour} similar={similar} />
+    </>
+  );
 }

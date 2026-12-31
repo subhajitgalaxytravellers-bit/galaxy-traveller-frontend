@@ -1,4 +1,5 @@
 'use client';
+import { Reveal } from '@/components/common/Reveal';
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -28,6 +29,7 @@ import { ArrowDown, Mail, MapPin, Phone } from 'lucide-react';
 import { toast } from 'react-toastify';
 import client from '@/api/client';
 import { useCreateLead } from '@/lib/contact';
+import { telHref } from '@/lib/phone';
 import Image from 'next/image';
 
 const contactSchema = z.object({
@@ -206,10 +208,10 @@ export default function ContactClient() {
       {/* HERO */}
       <section className='relative h-[70vh] min-h-[420px] md:h-[70vh] md:min-h-[420px] flex items-center justify-center overflow-hidden'>
         <div className='relative z-15 text-center px-4'>
-          <h1 className='font-heading text-4xl md:text-5xl font-bold text-white mb-4 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
+          <h1 className='font-heading text-4xl md:text-6xl font-bold text-white mb-4 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
             Get in Touch
           </h1>
-          <p className='text-base md:text-lg text-gray-300 max-w-2xl mx-auto'>
+          <p className='text-base md:text-lg text-white/85 max-w-2xl mx-auto'>
             Ready to embark on your next adventure? Tell us your plans and
             we&apos;ll tailor your trip.
           </p>
@@ -220,7 +222,7 @@ export default function ContactClient() {
         <Image
           src={'/hero/contact.jpeg'}
           alt='Contact'
-          fill
+          fill sizes="100vw"
           className='object-cover'
           priority
         />
@@ -228,7 +230,7 @@ export default function ContactClient() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
+          transition={{ ease: [0.22, 1, 0.36, 1], delay: 0.5, duration: 0.8 }}
           className='absolute bottom-12'>
           <div className='flex flex-col items-center gap-2 text-white'>
             <span className='text-sm font-medium'>Scroll</span>
@@ -238,10 +240,10 @@ export default function ContactClient() {
       </section>
 
       {/* FORM + INFO */}
-      <div className='pt-16 pb-20 px-6 lg:px-32'>
-        <div className='container mx-auto grid lg:grid-cols-3 gap-12'>
+      <div className='py-16 md:py-20'>
+        <div className='container mx-auto grid gap-12 px-4 lg:grid-cols-3'>
           {/* INFO COLUMN */}
-          <div className='space-y-8'>
+          <Reveal className='space-y-8'>
             <div>
               <h2 className='font-heading text-2xl font-bold mb-6 tracking-tight'>Contact Information</h2>
 
@@ -252,9 +254,14 @@ export default function ContactClient() {
                     <Phone className='w-5 h-5 text-primary' />
                   </div>
                   <div>
-                    <h3 className='font-heading font-semibold mb-1 tracking-tight'>Phone</h3>
-                    <p className='text-muted-foreground'>{contact?.contact1}</p>
-                    <p className='text-muted-foreground'>{contact?.contact2}</p>
+                    <h3 className='font-sans font-semibold mb-1 tracking-tight'>Phone</h3>
+                    {[contact?.contact1, contact?.contact2].filter(Boolean).map((num) => (
+                      <p key={num}>
+                        <a href={telHref(num)} className='text-muted-foreground hover:text-primary'>
+                          {num}
+                        </a>
+                      </p>
+                    ))}
                   </div>
                 </div>
 
@@ -264,10 +271,12 @@ export default function ContactClient() {
                     <Mail className='w-5 h-5 text-primary' />
                   </div>
                   <div>
-                    <h3 className='font-heading font-semibold mb-1 tracking-tight'>Email</h3>
+                    <h3 className='font-sans font-semibold mb-1 tracking-tight'>Email</h3>
                     {emails.map((email) => (
-                      <p key={email} className='text-muted-foreground'>
-                        {email}
+                      <p key={email}>
+                        <a href={`mailto:${email}`} className='text-muted-foreground hover:text-primary break-all'>
+                          {email}
+                        </a>
                       </p>
                     ))}
                   </div>
@@ -279,7 +288,7 @@ export default function ContactClient() {
                     <MapPin className='w-5 h-5 text-primary' />
                   </div>
                   <div className='flex-1'>
-                    <h3 className='font-heading font-semibold mb-3 tracking-tight'>Address</h3>
+                    <h3 className='font-sans font-semibold mb-3 tracking-tight'>Address</h3>
                     {locations.length ? (
                       <div className='flex flex-col gap-3'>
                         {locations.map((location, i) => (
@@ -300,10 +309,10 @@ export default function ContactClient() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* FORM COLUMN */}
-          <div className='lg:col-span-2'>
+          <Reveal delay={0.1} className='lg:col-span-2'>
             <div className='bg-card border rounded-2xl shadow-sm p-6 sm:p-8'>
               <div className='flex items-center justify-between mb-6'>
                 <div>
@@ -610,7 +619,7 @@ export default function ContactClient() {
                 </form>
               </Form>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </div>

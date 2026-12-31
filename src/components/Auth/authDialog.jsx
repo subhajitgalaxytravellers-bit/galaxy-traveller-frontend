@@ -186,8 +186,8 @@ function AuthDialog({ open, onOpenChange, onAuthSuccess }) {
           {/* TABS */}
           <Tabs value={selectedTab} onValueChange={handleTabChange}>
             <TabsList className='grid grid-cols-2 w-full'>
-              <TabsTrigger value='login' className='font-heading tracking-tight'>Login</TabsTrigger>
-              <TabsTrigger value='signup' className='font-heading tracking-tight'>Sign Up</TabsTrigger>
+              <TabsTrigger value='login' className='font-sans tracking-tight'>Login</TabsTrigger>
+              <TabsTrigger value='signup' className='font-sans tracking-tight'>Sign Up</TabsTrigger>
             </TabsList>
 
             {/* LOGIN */}

@@ -19,9 +19,9 @@ export default function TourMap({ mapEmbed }) {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-bold mb-6">Location &amp; Map</h2>
+      <h2 className="font-heading text-2xl font-semibold mb-6 tracking-tight">Location &amp; Map</h2>
 
-      <Card className="border border-gray-400 p-0 rounded-lg">
+      <Card className="border border-border p-0 rounded-lg">
         <CardContent className="p-0">
           {src ? (
             <div className="w-full  overflow-hidden">

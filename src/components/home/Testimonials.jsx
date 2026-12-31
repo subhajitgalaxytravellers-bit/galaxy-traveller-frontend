@@ -34,7 +34,9 @@ const testimonials = [
 ];
 
 const Testimonials = ({ reviews }) => {
-  const items = useMemo(() => reviews || testimonials, [reviews]);
+  // Only real customer reviews are shown; the sample `testimonials` array above is
+  // design placeholder content and must never be presented as genuine reviews.
+  const items = useMemo(() => (Array.isArray(reviews) ? reviews : []), [reviews]);
   const [index, setIndex] = useState(0);
   const [slidesPerView, setSlidesPerView] = useState(1);
 
@@ -58,6 +60,8 @@ const Testimonials = ({ reviews }) => {
 
   const canSlide = items.length > slidesPerView;
 
+  if (!items.length) return null;
+
   return (
     <section className='py-24 md:py-28'>
       <div className='container mx-auto '>
@@ -66,12 +70,12 @@ const Testimonials = ({ reviews }) => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
+          transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6 }}
           className='text-center mb-16'>
           <p className='text-primary font-semibold mb-2 uppercase tracking-wider'>
             Testimonials
           </p>
-          <h2 className='font-heading text-4xl md:text-5xl font-bold mb-4 italic tracking-wide'>
+          <h2 className='font-heading text-3xl md:text-5xl font-bold mb-4 italic tracking-wide'>
             What Our Travelers Say
           </h2>
           <p className='text-muted-foreground text-lg max-w-2xl mx-auto'>
@@ -100,7 +104,7 @@ const Testimonials = ({ reviews }) => {
                         {[...Array(testimonial.stars)].map((_, starIdx) => (
                           <Star
                             key={starIdx}
-                            className='w-4 h-4 fill-yellow-400 text-yellow-400'
+                            className='w-4 h-4 fill-amber-400 text-amber-400'
                           />
                         ))}
                       </div>

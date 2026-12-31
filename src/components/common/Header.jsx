@@ -41,7 +41,7 @@ const CustomHeader = () => {
           (item, index) => (
             <motion.div
               key={index}
-              className="relative cursor-pointer text-gray-700 group transition-all duration-300"
+              className="relative cursor-pointer text-foreground/80 group transition-all duration-300"
             >
               <Link
                 href={`/${
@@ -100,7 +100,7 @@ const CustomHeader = () => {
               <Link
                 key={index}
                 to={`/${item.toLowerCase()}`}
-                className="text-lg font-medium text-gray-700 hover:text-primary"
+                className="text-lg font-medium text-foreground/80 hover:text-primary"
                 onClick={toggleDrawer} // Close the drawer when a link is clicked
               >
                 {item}

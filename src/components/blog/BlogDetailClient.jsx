@@ -1,6 +1,9 @@
 "use client";
+import { Reveal } from '@/components/common/Reveal';
 
 import Link from "next/link";
+import Breadcrumbs from "@/components/common/Breadcrumbs";
+import ShareButton from "@/components/common/ShareButton";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
@@ -90,7 +93,7 @@ export default function BlogDetailClient({ post }) {
           <Image
             src={heroImage}
             alt={heroTitle}
-            fill
+            fill sizes="100vw"
             className="object-cover"
             priority
           />
@@ -114,6 +117,10 @@ export default function BlogDetailClient({ post }) {
       <article className="bg-background py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <Breadcrumbs items={[{ label: "Blogs", href: "/blogs" }, { label: displayTitle }]} />
+              <ShareButton title={displayTitle} text={displaySummary} />
+            </div>
             <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground mb-6 leading-tight [text-wrap:balance] tracking-tight">
               {displayTitle}
             </h1>
@@ -248,9 +255,9 @@ export default function BlogDetailClient({ post }) {
                   return (
                     <blockquote
                       key={index}
-                      className="relative border-l-4 border-primary pl-8 py-6 my-12 text-xl md:text-2xl text-foreground bg-primary/5 rounded-r-2xl leading-relaxed font-display italic"
+                      className="relative border-l-4 border-primary pl-8 py-6 my-12 text-xl md:text-2xl text-foreground bg-primary/5 rounded-r-2xl leading-relaxed font-heading italic"
                     >
-                      <span className="absolute -top-4 -left-5 text-6xl text-primary/25 font-display font-black leading-none">&ldquo;</span>
+                      <span className="absolute -top-4 -left-5 text-6xl text-primary/25 font-heading font-black leading-none">&ldquo;</span>
                       {paragraph.replace(/^"|"$/g, "")}
                     </blockquote>
                   );
@@ -262,7 +269,7 @@ export default function BlogDetailClient({ post }) {
                         <Image
                           src={match[2]}
                           alt={match[1]}
-                          fill
+                          fill sizes="(min-width: 1024px) 896px, 100vw"
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       </figure>
@@ -324,8 +331,8 @@ export default function BlogDetailClient({ post }) {
       {/* Related Destinations */}
       {relatedDestinations.length > 0 && (
         <section className="bg-muted/30 py-16 overflow-hidden">
-          <div className="container mx-auto px-4">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-10 text-center italic tracking-wide">
+          <Reveal className="container mx-auto px-4">
+            <h2 className="font-heading text-3xl md:text-5xl font-bold mb-10 text-center italic tracking-wide">
               Destinations in this story
             </h2>
 
@@ -346,15 +353,15 @@ export default function BlogDetailClient({ post }) {
                 </>
               )}
             </Carousel>
-          </div>
+          </Reveal>
         </section>
       )}
 
       {/* Related Tours */}
       {relatedTours.length > 0 && (
         <section className="bg-background py-16 overflow-hidden">
-          <div className="container mx-auto px-4">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-10 text-center italic tracking-wide">
+          <Reveal className="container mx-auto px-4">
+            <h2 className="font-heading text-3xl md:text-5xl font-bold mb-10 text-center italic tracking-wide">
               Tours you might like
             </h2>
 
@@ -375,15 +382,15 @@ export default function BlogDetailClient({ post }) {
                 </>
               )}
             </Carousel>
-          </div>
+          </Reveal>
         </section>
       )}
 
       {/* Related Posts */}
       {relatedPosts.length > 0 && (
         <section className="bg-secondary/30 py-16 overflow-hidden">
-          <div className="container mx-auto px-4">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-10 text-center italic tracking-wide">
+          <Reveal className="container mx-auto px-4">
+            <h2 className="font-heading text-3xl md:text-5xl font-bold mb-10 text-center italic tracking-wide">
               Related Stories
             </h2>
 
@@ -412,7 +419,7 @@ export default function BlogDetailClient({ post }) {
               <CarouselPrevious />
               <CarouselNext />
             </Carousel>
-          </div>
+          </Reveal>
         </section>
       )}
     </div>

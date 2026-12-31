@@ -7,6 +7,7 @@ import Testimonials from "@/components/home/Testimonials";
 import BlogSection from "@/components/home/BlogSection";
 import DetailSection from "@/components/home/DetailSection";
 import { getCategoryTours, getTourGroups } from "@/lib/categories";
+import { absoluteImage, pageTitle } from "@/lib/seo";
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_BASE_API ||
@@ -52,12 +53,17 @@ export async function generateMetadata() {
     // fallback to defaults
   }
 
+  title = pageTitle(title, "Galaxy Travellers - Explore the World");
+  shareImage = absoluteImage(shareImage);
+
   return {
-    title,
+    title: { absolute: title },
     description,
+    alternates: { canonical: "/" },
     openGraph: {
       title,
       description,
+      url: "/",
       images: [{ url: shareImage, width: 1200, height: 630 }],
     },
     twitter: {

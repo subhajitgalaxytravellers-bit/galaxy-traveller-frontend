@@ -7,7 +7,7 @@ import { useState, useMemo } from "react";
 import { Button } from "../ui/button";
 import Image from "next/image";
 
-export default function TourReviews({ reviews, overallRating, totalReviews }) {
+export default function TourReviews({ reviews = [], overallRating, totalReviews }) {
   const [visibleCount, setVisibleCount] = useState(3);
 
   const renderStars = (rating) => {
@@ -15,7 +15,7 @@ export default function TourReviews({ reviews, overallRating, totalReviews }) {
       <Star
         key={i}
         className={`h-4 w-4 ${
-          i < rating ? "fill-orange-500 text-orange-500" : "text-gray-300"
+          i < rating ? "fill-amber-400 text-amber-400" : "text-muted-foreground/40"
         }`}
       />
     ));
@@ -30,11 +30,12 @@ export default function TourReviews({ reviews, overallRating, totalReviews }) {
   const canShowLess = reviews.length > 3 && !canShowMore;
 
   return (
-    <div className="space-y-6 ">
+    <div className="space-y-5">
       <div className="flex items-center justify-between  ">
-        <h2 className="font-heading text-2xl font-semibold w-full lg:mt-6 tracking-tight">
+        <h2 className="font-heading text-2xl font-semibold w-full tracking-tight">
           Customer Reviews
         </h2>
+        {Number(totalReviews) > 0 && (
         <div className="flex lg:justify-end items-center max-md:items-end max-md:flex-col max-md:gap-0 gap-2 w-full">
           <div className="flex items-center gap-1">
             <div className="flex">{renderStars(Math.floor(overallRating))}</div>
@@ -46,14 +47,15 @@ export default function TourReviews({ reviews, overallRating, totalReviews }) {
             </span>
           </div>
           <span className="text-muted-foreground  ">
-            ({totalReviews} reviews)
+            ({totalReviews} {Number(totalReviews) === 1 ? "review" : "reviews"})
           </span>
         </div>
+        )}
       </div>
 
-      <div className="space-y-6 flex flex-col gap-4">
+      <div className="flex flex-col gap-4">
         {visibleReviews.map((review, idx) => (
-          <Card key={idx} className="p-0 border border-gray-100">
+          <Card key={idx} className="p-0 rounded-2xl border border-border bg-card shadow-xs">
             <CardContent className="p-6">
               <div className="flex items-start gap-4">
                 <Avatar className="h-12 w-12">
@@ -65,7 +67,7 @@ export default function TourReviews({ reviews, overallRating, totalReviews }) {
                   <div className="flex items-center justify-between">
                     <div>
                       <h4
-                        className="font-heading font-semibold tracking-tight"
+                        className="font-sans font-semibold tracking-tight"
                         data-testid={`reviewer-name-${review.id}`}
                       >
                         {review.name}
@@ -118,7 +120,7 @@ export default function TourReviews({ reviews, overallRating, totalReviews }) {
           <div className="flex justify-center">
             <Button
               variant="outline"
-              className="px-5 py-2 border border-gray-200 text-primary  hover:text-primary "
+              className="px-5 py-2 border border-border text-primary  hover:text-primary "
               onClick={() =>
                 setVisibleCount((c) => Math.min(c + 8, reviews.length))
               }
@@ -133,7 +135,7 @@ export default function TourReviews({ reviews, overallRating, totalReviews }) {
           <div className="flex justify-center">
             <Button
               variant="outline"
-              className="px-5 py-2 border border-gray-200 text-primary  hover:text-primary "
+              className="px-5 py-2 border border-border text-primary  hover:text-primary "
               onClick={() => setVisibleCount(3)}
               data-testid="button-show-less-reviews"
             >

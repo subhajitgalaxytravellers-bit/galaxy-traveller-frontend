@@ -2,22 +2,26 @@ import { notFound } from 'next/navigation';
 import { getCategory, getTourGroups, getCategoryTours } from '@/lib/categories';
 import CategoryPageClient from '@/components/tour/CategoryPageClient';
 
+const withPackages = (n) => (/packages?$/i.test(String(n).trim()) ? String(n).trim() : `${String(n).trim()} Packages`);
+
 export async function generateMetadata({ params }) {
   const { category: categoryTag, region: regionTag } = await params;
   const [cat, region] = await Promise.all([
     getCategory(categoryTag),
     getCategory(regionTag),
   ]);
+  if (!cat || !region) return { title: 'Category Not Found', robots: { index: false, follow: true } };
   const catName    = cat?.name    || categoryTag;
   const regionName = region?.name || regionTag;
 
   return {
-    title: `${regionName} Tour Packages | ${catName} | Galaxy Travellers`,
+    title: `${withPackages(`${regionName} Tour`)} | ${catName}`,
+    alternates: { canonical: `/tours/${categoryTag}/${regionTag}` },
     description:
       region?.description ||
       `Explore our curated ${regionName} tour packages under ${catName}. Find the best itineraries and deals.`,
     openGraph: {
-      title: `${regionName} Packages | Galaxy Travellers`,
+      title: withPackages(`${regionName} Tour`),
       images: region?.coverImg
         ? [{ url: region.coverImg, width: 1200, height: 630 }]
         : cat?.coverImg

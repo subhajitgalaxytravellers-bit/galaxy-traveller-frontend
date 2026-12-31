@@ -144,6 +144,7 @@ export default function toTourModel(api) {
 
     overview: {
       duration: durationStr,
+      nightsDays: api?.details?.duration || "",
       groupSize: api?.details?.groupSize || "—",
       ageRange: api?.details?.ageRestriction || api?.overview?.ageRange || "—",
       languages: api?.details?.languages || [],

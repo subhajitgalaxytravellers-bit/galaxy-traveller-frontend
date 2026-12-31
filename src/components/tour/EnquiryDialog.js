@@ -263,11 +263,11 @@ export default function EnquiryDialog({
               </span>
             </div>
             <div className='flex justify-between'>
-              <span className='text-gray-600'>Adults:</span>
+              <span className='text-muted-foreground'>Adults:</span>
               <span>{guests?.adults || 0}</span>
             </div>
             <div className='flex justify-between'>
-              <span className='text-gray-600'>Children:</span>
+              <span className='text-muted-foreground'>Children:</span>
               <span>{guests?.children || 0}</span>
             </div>
             <div className='flex justify-between'>
@@ -287,7 +287,7 @@ export default function EnquiryDialog({
           {/* Submit */}
           <Button
             type='button'
-            className='w-full h-11 sm:h-12 bg-primary  hover:bg-primary  text-white font-medium text-sm sm:text-base transition-colors'
+            size='xl' className='w-full'
             onClick={handleSubmit}
             disabled={!otpVerified}>
             Submit Enquiry

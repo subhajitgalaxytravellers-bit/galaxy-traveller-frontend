@@ -17,19 +17,19 @@ export default function DetailSection({ primaryImage, secondaryImage }) {
   const secondaryAlt = secondaryImage?.alt || 'Small travel';
 
   return (
-    <section className='relative bg-background max-w-[99rem] mx-auto py-16 sm:py-20 px-4 sm:px-8 overflow-hidden'>
+    <section className='relative isolate bg-background max-w-[99rem] mx-auto py-16 sm:py-20 px-4 sm:px-8 overflow-hidden'>
       <div className=' mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center'>
         {/* LEFT CONTENT */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6 }}
           viewport={{ once: true, amount: 0.3 }}>
           <p className='text-primary font-semibold uppercase tracking-wide mb-2'>
             Dream Your Next Trip
           </p>
-          <h2 className='font-heading text-3xl sm:text-4xl font-bold text-foreground mb-8 leading-tight tracking-tight'>
-            Discover When Even <br /> You Want To Go
+          <h2 className='font-heading text-3xl md:text-5xl font-bold text-foreground mb-8 leading-tight italic tracking-wide'>
+            Discover Wherever <br /> You Want To Go
           </h2>
           <p className='text-muted-foreground mb-8 max-w-xl'>
             Are you tired of the typical tourist destinations and looking to
@@ -81,7 +81,7 @@ export default function DetailSection({ primaryImage, secondaryImage }) {
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6 }}
           viewport={{ once: true, amount: 0.3 }}
           className='relative flex justify-center md:justify-end'>
           {/* MAIN IMAGE */}
@@ -116,23 +116,7 @@ export default function DetailSection({ primaryImage, secondaryImage }) {
               sizes='200px'
             />
           </div>
-
-          {/* DECORATIVE TEXT */}
-          <h2 className='absolute hidden md:block top-1/2 -right-20 transform -translate-y-1/2 rotate-90 text-[110px] lg:text-[160px] font-extrabold text-foreground/5 select-none'>
-            TRAVEL
-          </h2>
         </motion.div>
-      </div>
-
-      {/* BACKGROUND DECORATION */}
-      <div className='absolute left-0 bottom-0 opacity-10 pointer-events-none select-none hidden sm:block'>
-        <Image
-          src='https://upload.wikimedia.org/wikipedia/commons/3/30/BlankMap-World-Sovereign_Nations.svg'
-          alt=''
-          width={400}
-          height={300}
-          className='w-[300px] md:w-[400px]'
-        />
       </div>
     </section>
   );

@@ -6,7 +6,7 @@ const CTA = () => {
   return (
     <section className='py-20 px-4 bg-primary text-primary-foreground'>
       <div className='container mx-auto text-center'>
-        <h2 className='text-4xl font-bold mb-6'>
+        <h2 className='font-heading text-3xl md:text-5xl font-bold mb-6 italic tracking-wide'>
           Ready to Start Your Journey?
         </h2>
         <p className='text-xl mb-8 opacity-90 max-w-2xl mx-auto'>

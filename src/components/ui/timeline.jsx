@@ -8,9 +8,9 @@ export const Timeline = ({ data }) => {
   return (
     <section className="bg-background py-10 md:py-24">
       <div className="container mx-auto px-4">
-        <h1 className="font-heading text-foreground mb-4 text-center text-4xl font-bold tracking-tight sm:text-5xl italic">
-          The Journey of GalaxyTravel
-        </h1>
+        <h2 className="font-heading text-foreground mb-4 text-center text-4xl font-bold tracking-tight sm:text-5xl italic">
+          The Journey of Galaxy Travellers
+        </h2>
         <p className="text-muted-foreground text-center text-lg max-w-2xl mx-auto mb-16">
           From humble beginnings to global recognition, here&apos;s our story of growth and dedication
         </p>
@@ -25,7 +25,7 @@ export const Timeline = ({ data }) => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
+              transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6, delay: 0.08 }}
               className="relative mb-12 pl-20 md:pl-0"
             >
               {/* Timeline dot */}

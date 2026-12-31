@@ -69,13 +69,13 @@ export default function PopularDestinations({ destinations }) {
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6 }}
           viewport={{ once: true, amount: 0.3 }}
           className='text-center mb-16'>
           <p className='text-primary font-semibold mb-2 uppercase tracking-wider'>
             Explore The World
           </p>
-          <h2 className='font-heading text-4xl md:text-5xl font-bold mb-4 italic tracking-wide'>
+          <h2 className='font-heading text-3xl md:text-5xl font-bold mb-4 italic tracking-wide'>
             Popular Destinations
           </h2>
           <p className='text-muted-foreground text-lg max-w-2xl mx-auto'>
@@ -110,7 +110,7 @@ export default function PopularDestinations({ destinations }) {
                         seed={destination.slug || destination.title}
                         alt={destination.title}
                         fill
-                        className='object-cover group-hover:scale-110 transition-transform duration-500'
+                        className='object-cover group-hover:scale-105 transition-transform duration-500'
                       />
 
                       <div className='absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent' />
@@ -137,7 +137,7 @@ export default function PopularDestinations({ destinations }) {
                           <div className='flex items-center gap-1'>
                             <IndianRupeeIcon className='w-4 h-4' />
                             <span className='font-semibold mb-1'>
-                              Rs. {Number(destination.startingPrice).toLocaleString()}
+                              Rs. {Number(destination.startingPrice).toLocaleString('en-IN')}
                             </span>
                           </div>
                         )}

@@ -42,13 +42,13 @@ export default function TourHighlights({ highlights }) {
 
   return (
     <div className="space-y-6 mb-6">
-      <h2 className="font-heading text-2xl font-bold mb-6 tracking-tight">Tour Highlights</h2>
+      <h2 className="font-heading text-2xl font-semibold mb-6 tracking-tight">Tour Highlights</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {displayHighlights.map((highlight, index) => (
           <Card
             key={index}
-            className="border border-card-border border-gray-100 p-0 hover-elevate"
+            className="border border-card-border border-border p-0 hover-elevate"
           >
             <CardContent className="p-6">
               <div className="flex gap-4">

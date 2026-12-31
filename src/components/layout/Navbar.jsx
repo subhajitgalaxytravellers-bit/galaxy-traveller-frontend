@@ -1,13 +1,13 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 import { Menu, X, ChevronDown, ArrowRight, ChevronRight, MapPin, Globe2, Compass } from 'lucide-react';
 import BookingAvatar from '../account/BookingAvatar';
 import { useRouter, usePathname } from 'next/navigation';
 import Image from 'next/image';
-import AuthDialog from '@/components/Auth/authDialog';
-import { isAuthenticated, subscribeAuthChanges } from '@/lib/auth';
+import { AnimatePresence, motion } from 'framer-motion';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 /** "South Asia" → "south-asia" */
 function slugify(str) {
@@ -59,9 +59,9 @@ function ToursMegaMenu({ groups }) {
     <div className='absolute top-full left-1/2 -translate-x-1/2 pt-4 z-50' style={{ width: containerWidth }}>
       <div className='mega-menu-animate relative'>
         {/* Arrow pointer */}
-        <div className='absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45 border-l border-t border-slate-200 shadow-xs z-10' />
+        <div className='absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45 border-l border-t border-border shadow-xs z-10' />
 
-        <div className='relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.16)]'>
+        <div className='relative overflow-hidden rounded-2xl bg-white border border-border/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.16)]'>
           {/* Top accent bar */}
           <div className='h-1 w-full bg-gradient-to-r from-primary via-primary/70 to-emerald-500' />
 
@@ -78,18 +78,18 @@ function ToursMegaMenu({ groups }) {
                       className='group/head flex items-center gap-2 mb-3 hover:opacity-85 transition-opacity'
                     >
                       <span className='w-2 h-2 rounded-[2px] bg-[#65a30d] shrink-0 group-hover/head:scale-125 transition-transform' />
-                      <h4 className='font-heading text-xs font-bold uppercase tracking-wider text-[#0f2d4a] group-hover/head:text-primary transition-colors leading-tight'>
+                      <h4 className='font-sans text-xs font-bold uppercase tracking-wider text-[#0f2d4a] group-hover/head:text-primary transition-colors leading-tight'>
                         {group.name || group.tag}
                       </h4>
                     </Link>
 
                     {/* Listings under category */}
-                    <ul className='space-y-1.5 pl-3.5 border-l border-slate-100'>
+                    <ul className='space-y-1.5 pl-3.5 border-l border-border'>
                       {regions.map((region) => (
                         <li key={region.tag}>
                           <Link
                             href={`/tours/${group.tag}/${region.tag}`}
-                            className='block text-[13px] text-slate-600 hover:text-primary hover:translate-x-0.5 transition-all py-0.5 leading-snug'
+                            className='block text-[13px] text-muted-foreground hover:text-primary hover:translate-x-0.5 transition-all py-0.5 leading-snug'
                           >
                             {region.name || region.tag}
                           </Link>
@@ -99,7 +99,7 @@ function ToursMegaMenu({ groups }) {
                         <li>
                           <Link
                             href={`/tours/${group.tag}`}
-                            className='block text-xs text-slate-400 hover:text-primary transition-colors italic py-0.5'
+                            className='block text-xs text-muted-foreground hover:text-primary transition-colors italic py-0.5'
                           >
                             View packages
                           </Link>
@@ -113,13 +113,13 @@ function ToursMegaMenu({ groups }) {
           </div>
 
           {/* ── BOTTOM ACCENT BAR ── */}
-          <div className='flex flex-wrap items-center justify-between border-t border-slate-100 bg-slate-50/90 px-7 sm:px-8 py-3.5 gap-4'>
+          <div className='flex flex-wrap items-center justify-between border-t border-border bg-muted/30 px-7 sm:px-8 py-3.5 gap-4'>
             <div className='flex items-center gap-3'>
               <div className='w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0'>
                 <Compass className='w-3.5 h-3.5' />
               </div>
-              <p className='text-xs text-slate-600 font-medium'>
-                <span className='font-semibold text-slate-900'>Curated Adventures:</span> Handpicked tour packages across the world&apos;s most iconic destinations.
+              <p className='text-xs text-muted-foreground font-medium'>
+                <span className='font-semibold text-foreground'>Curated Adventures:</span> Handpicked tour packages across the world&apos;s most iconic destinations.
               </p>
             </div>
 
@@ -127,10 +127,10 @@ function ToursMegaMenu({ groups }) {
               {featured && (
                 <Link
                   href={`/tours/${featured.tag}`}
-                  className='hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-primary bg-white border border-slate-200 hover:border-primary/40 px-3 py-1.5 rounded-full transition-all shadow-2xs'
+                  className='hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary bg-white border border-border hover:border-primary/40 px-3 py-1.5 rounded-full transition-all shadow-2xs'
                 >
                   <span className='w-1.5 h-1.5 rounded-full bg-emerald-500' />
-                  <span>Featured: <strong className='text-slate-900 font-bold'>{featured.name || featured.tag}</strong></span>
+                  <span>Featured: <strong className='text-foreground font-bold'>{featured.name || featured.tag}</strong></span>
                 </Link>
               )}
               <Link
@@ -187,9 +187,9 @@ function DestinationsMegaMenu({ groups }) {
     <div className='absolute top-full left-1/2 -translate-x-1/2 pt-4 z-50' style={{ width: containerWidth }}>
       <div className='mega-menu-animate relative'>
         {/* Arrow pointer */}
-        <div className='absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45 border-l border-t border-slate-200 shadow-xs z-10' />
+        <div className='absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45 border-l border-t border-border shadow-xs z-10' />
 
-        <div className='relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.16)]'>
+        <div className='relative overflow-hidden rounded-2xl bg-white border border-border/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.16)]'>
           {/* Top accent bar */}
           <div className='h-1 w-full bg-gradient-to-r from-emerald-500 via-primary to-primary/40' />
 
@@ -209,18 +209,18 @@ function DestinationsMegaMenu({ groups }) {
                       className='group/head flex items-center gap-2 mb-2.5 hover:opacity-85 transition-opacity'
                     >
                       <span className='w-2 h-2 rounded-[2px] bg-[#65a30d] shrink-0 group-hover/head:scale-125 transition-transform' />
-                      <h4 className='font-heading text-xs font-bold uppercase tracking-wider text-[#0f2d4a] group-hover/head:text-primary transition-colors leading-tight'>
+                      <h4 className='font-sans text-xs font-bold uppercase tracking-wider text-[#0f2d4a] group-hover/head:text-primary transition-colors leading-tight'>
                         {group.title}
                       </h4>
                     </Link>
 
                     {/* Listings under category */}
-                    <ul className='space-y-1.5 pl-3.5 border-l border-slate-100'>
+                    <ul className='space-y-1.5 pl-3.5 border-l border-border'>
                       {destinations.map((dest) => (
                         <li key={dest._id || dest.slug || dest.title}>
                           <Link
                             href={`/destination/${dest.slug || slugify(dest.title)}`}
-                            className='block text-[13px] text-slate-600 hover:text-primary hover:translate-x-0.5 transition-all py-0.5 leading-snug'
+                            className='block text-[13px] text-muted-foreground hover:text-primary hover:translate-x-0.5 transition-all py-0.5 leading-snug'
                           >
                             {dest.title}
                           </Link>
@@ -230,7 +230,7 @@ function DestinationsMegaMenu({ groups }) {
                         <li>
                           <Link
                             href={`/destinations/${slugify(group.title)}`}
-                            className='block text-xs text-slate-400 hover:text-primary transition-colors italic py-0.5'
+                            className='block text-xs text-muted-foreground hover:text-primary transition-colors italic py-0.5'
                           >
                             View all
                           </Link>
@@ -244,13 +244,13 @@ function DestinationsMegaMenu({ groups }) {
           </div>
 
           {/* ── BOTTOM ACCENT BAR ── */}
-          <div className='flex flex-wrap items-center justify-between border-t border-slate-100 bg-slate-50/90 px-7 sm:px-8 py-3.5 gap-4'>
+          <div className='flex flex-wrap items-center justify-between border-t border-border bg-muted/30 px-7 sm:px-8 py-3.5 gap-4'>
             <div className='flex items-center gap-3'>
               <div className='w-7 h-7 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600 shrink-0'>
                 <MapPin className='w-3.5 h-3.5' />
               </div>
-              <p className='text-xs text-slate-600 font-medium'>
-                <span className='font-semibold text-slate-900'>Explore the World:</span> Handpicked destinations spanning every continent and corner of the globe.
+              <p className='text-xs text-muted-foreground font-medium'>
+                <span className='font-semibold text-foreground'>Explore the World:</span> Handpicked destinations spanning every continent and corner of the globe.
               </p>
             </div>
 
@@ -258,10 +258,10 @@ function DestinationsMegaMenu({ groups }) {
               {featured && (
                 <Link
                   href={`/destinations/${slugify(featured.title)}`}
-                  className='hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-primary bg-white border border-slate-200 hover:border-primary/40 px-3 py-1.5 rounded-full transition-all shadow-2xs'
+                  className='hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary bg-white border border-border hover:border-primary/40 px-3 py-1.5 rounded-full transition-all shadow-2xs'
                 >
                   <span className='w-1.5 h-1.5 rounded-full bg-emerald-500' />
-                  <span>Popular: <strong className='text-slate-900 font-bold'>{featured.title}</strong></span>
+                  <span>Popular: <strong className='text-foreground font-bold'>{featured.title}</strong></span>
                 </Link>
               )}
               <Link
@@ -293,14 +293,22 @@ function MobileTourMenu({ groups, onClose }) {
         className='flex w-full items-center justify-between px-4 py-3 text-left'
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span className='flex min-w-0 flex-1 items-center gap-2 font-heading text-sm font-semibold text-foreground'>
+        <span className='flex min-w-0 flex-1 items-center gap-2 font-sans text-sm font-semibold text-foreground'>
           <Compass className='w-4 h-4 text-primary' />
           Tours
         </span>
         <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
+      <AnimatePresence initial={false}>
       {isOpen && (
+        <motion.div
+          key='panel'
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: 'auto', opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.32, ease: EASE }}
+          className='overflow-hidden'>
         <div className='border-t border-border/50 bg-background/60 px-3 pb-3 pt-2 space-y-1.5'>
           <Link
             href='/tours'
@@ -363,7 +371,9 @@ function MobileTourMenu({ groups, onClose }) {
             );
           })}
         </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -379,14 +389,22 @@ function MobileDestinationMenu({ groups, onClose }) {
         className='flex w-full items-center justify-between px-4 py-3 text-left'
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span className='flex min-w-0 flex-1 items-center gap-2 font-heading text-sm font-semibold text-foreground'>
+        <span className='flex min-w-0 flex-1 items-center gap-2 font-sans text-sm font-semibold text-foreground'>
           <MapPin className='w-4 h-4 text-primary' />
           Destinations
         </span>
         <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
+      <AnimatePresence initial={false}>
       {isOpen && (
+        <motion.div
+          key='panel'
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: 'auto', opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.32, ease: EASE }}
+          className='overflow-hidden'>
         <div className='border-t border-border/50 bg-background/60 px-3 pb-3 pt-2 space-y-1.5'>
           <Link
             href='/destinations'
@@ -444,7 +462,9 @@ function MobileDestinationMenu({ groups, onClose }) {
             );
           })}
         </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -455,8 +475,6 @@ function MobileDestinationMenu({ groups, onClose }) {
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [authOpen, setAuthOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [tourGroups, setTourGroups] = useState([]);
   const [destinationGroups, setDestinationGroups] = useState([]);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -468,13 +486,6 @@ const Navbar = () => {
     const handler = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handler);
     return () => window.removeEventListener('scroll', handler);
-  }, []);
-
-  useEffect(() => {
-    const sync = () => setIsLoggedIn(isAuthenticated());
-    sync();
-    const unsubscribe = subscribeAuthChanges(sync);
-    return unsubscribe;
   }, []);
 
   useEffect(() => {
@@ -519,10 +530,10 @@ const Navbar = () => {
   const isDestActive = pathname === '/destinations' || pathname.startsWith('/destinations/');
 
   const desktopLinkClass = (active) =>
-    `relative group font-heading text-sm font-medium tracking-wide transition-all duration-300 ${isScrolled
+    `relative group font-sans text-sm font-medium tracking-wide transition-all duration-300 ${isScrolled
       ? active ? 'text-primary' : 'text-foreground hover:text-primary'
       : 'text-white hover:text-white/80'
-    } ${active ? 'tracking-widest' : ''}`;
+    }`;
 
   const underlineClass = (active) =>
     `absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${isScrolled ? 'bg-primary' : 'bg-white'} ${active ? 'w-full' : 'w-0'} group-hover:w-full`;
@@ -574,18 +585,22 @@ const Navbar = () => {
             >
               <button
                 onClick={() => router.push('/destinations')}
-                className={`cursor-pointer relative group flex items-center gap-1 font-heading text-sm font-medium tracking-wide transition-all duration-300 ${isScrolled
+                className={`cursor-pointer relative group flex items-center gap-1 font-sans text-sm font-medium tracking-wide transition-all duration-300 ${isScrolled
                   ? isDestActive ? 'text-primary' : 'text-foreground hover:text-primary'
                   : 'text-white hover:text-white/80'
-                  } ${isDestActive ? 'tracking-widest' : ''}`}
+                  }`}
               >
                 Destinations
                 <span className={underlineClass(isDestActive)} />
               </button>
 
-              {destMegaOpen && (
-                <DestinationsMegaMenu groups={destinationGroups} />
-              )}
+              <AnimatePresence>
+                {destMegaOpen && (
+                  <motion.div key='dest-mega' initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.16, ease: 'easeIn' } }}>
+                    <DestinationsMegaMenu groups={destinationGroups} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* ── TOURS DROPDOWN ── */}
@@ -597,18 +612,22 @@ const Navbar = () => {
             >
               <button
                 onClick={() => router.push('/tours')}
-                className={`cursor-pointer relative group flex items-center gap-1 font-heading text-sm font-medium tracking-wide transition-all duration-300 ${isScrolled
+                className={`cursor-pointer relative group flex items-center gap-1 font-sans text-sm font-medium tracking-wide transition-all duration-300 ${isScrolled
                   ? isTourActive ? 'text-primary' : 'text-foreground hover:text-primary'
                   : 'text-white hover:text-white/80'
-                  } ${isTourActive ? 'tracking-widest' : ''}`}
+                  }`}
               >
                 Tours
                 <span className={underlineClass(isTourActive)} />
               </button>
 
-              {megaOpen && (
-                <ToursMegaMenu groups={tourGroups} />
-              )}
+              <AnimatePresence>
+                {megaOpen && (
+                  <motion.div key='tour-mega' initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.16, ease: 'easeIn' } }}>
+                    <ToursMegaMenu groups={tourGroups} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Flyer, About, Contact */}
@@ -621,28 +640,19 @@ const Navbar = () => {
           </div>
 
           {/* CTA — desktop */}
-          <div className='hidden items-center gap-3 lg:flex'>
-            <Button
-              onClick={() => {
-                if (!isLoggedIn) { setAuthOpen(true); return; }
-                router.push('/tours');
-              }}
-              className={
-                isScrolled
-                  ? 'font-heading tracking-tight text-white'
-                  : 'font-heading tracking-tight bg-white text-primary hover:bg-white hover:text-primary'
-              }
-              size='lg'
-            >
-              {isLoggedIn ? 'Book Now' : 'Login'}
-            </Button>
+          <div className='hidden items-center lg:flex'>
             <BookingAvatar isScrolled={isScrolled} />
           </div>
 
           {/* Mobile controls */}
-          <div className='flex items-center justify-center gap-2 px-4 lg:hidden'>
-            <BookingAvatar isScrolled={true} />
-            <button className='px-4' onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+          <div className='flex items-center justify-center gap-1 pl-2 pr-1 sm:px-4 lg:hidden'>
+            <BookingAvatar isScrolled={true} compact />
+            <button
+              type='button'
+              className='px-4 py-2'
+              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
               {isMobileMenuOpen
                 ? <X className='h-6 w-6 text-foreground' />
                 : <Menu className='h-6 w-6 text-foreground' />}
@@ -651,8 +661,15 @@ const Navbar = () => {
         </div>
 
         {/* ── MOBILE MENU ── */}
+        <AnimatePresence>
         {isMobileMenuOpen && (
-          <div className='absolute left-0 right-0 top-full border-t border-border bg-background/98 p-4 shadow-xl backdrop-blur-md lg:hidden'>
+          <motion.div
+            key='mobile-menu'
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8, transition: { duration: 0.18, ease: 'easeIn' } }}
+            transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.3, ease: EASE }}
+            className='absolute left-0 right-0 top-full border-t border-border bg-background/98 p-4 shadow-xl backdrop-blur-md lg:hidden'>
             <div className='flex flex-col gap-2'>
               {['/', '/blogs'].map((href) => {
                 const label = href === '/' ? 'Home' : 'Blog';
@@ -660,7 +677,7 @@ const Navbar = () => {
                   <a
                     key={href}
                     href={href}
-                    className={`px-2 py-2 font-heading text-sm font-medium rounded-lg transition-colors ${isActive(href) ? 'text-primary bg-primary/10' : 'text-foreground hover:text-primary hover:bg-muted/50'
+                    className={`px-2 py-2 font-sans text-sm font-medium rounded-lg transition-colors ${isActive(href) ? 'text-primary bg-primary/10' : 'text-foreground hover:text-primary hover:bg-muted/50'
                       }`}
                   >
                     {label}
@@ -675,30 +692,18 @@ const Navbar = () => {
                 <a
                   key={item.label}
                   href={item.href}
-                  className={`px-2 py-2 font-heading text-sm font-medium rounded-lg transition-colors ${isActive(item.href) ? 'text-primary bg-primary/10' : 'text-foreground hover:text-primary hover:bg-muted/50'
+                  className={`px-2 py-2 font-sans text-sm font-medium rounded-lg transition-colors ${isActive(item.href) ? 'text-primary bg-primary/10' : 'text-foreground hover:text-primary hover:bg-muted/50'
                     }`}
                 >
                   {item.label}
                 </a>
               ))}
 
-              <div className='pt-2 border-t border-border mt-1'>
-                <Button
-                  onClick={() => {
-                    if (!isLoggedIn) { setAuthOpen(true); return; }
-                    router.push('/tours');
-                  }}
-                  size='lg'
-                  className='w-full font-heading tracking-tight'
-                >
-                  {isLoggedIn ? 'Book Now' : 'Login'}
-                </Button>
-              </div>
             </div>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
-      <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
     </nav>
   );
 };

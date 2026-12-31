@@ -92,11 +92,7 @@ export default function CategoryPageClient({ category, regions, initialTours, re
                 setActiveRegion(null);
                 load(null, 1, false);
               }}
-              className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all ${
-                !activeRegion
-                  ? 'bg-primary text-primary-foreground border-primary'
-                  : 'border-border text-muted-foreground hover:border-primary hover:text-primary'
-              }`}
+              className={`filter-pill ${!activeRegion ? 'filter-pill-active' : ''}`}
             >
               All
             </button>
@@ -104,11 +100,7 @@ export default function CategoryPageClient({ category, regions, initialTours, re
               <button
                 key={r.tag}
                 onClick={() => handleRegionClick(r.tag)}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all ${
-                  activeRegion === r.tag
-                    ? 'bg-primary text-primary-foreground border-primary'
-                    : 'border-border text-muted-foreground hover:border-primary hover:text-primary'
-                }`}
+                className={`filter-pill ${activeRegion === r.tag ? 'filter-pill-active' : ''}`}
               >
                 {r.name || r.tag}
               </button>

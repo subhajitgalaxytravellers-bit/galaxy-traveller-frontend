@@ -1,23 +1,31 @@
-import { Badge } from '@/components/ui/badge';
-import { Clock, MapPin, Star, ArrowLeft } from 'lucide-react';
+import { Clock, MapPin, Star, Users, IndianRupee, ArrowRight, Route } from 'lucide-react';
+import Breadcrumbs from '@/components/common/Breadcrumbs';
+import ShareButton from '@/components/common/ShareButton';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 import Image from 'next/image';
+
+// One size for every hero pill (location, share, facts)
+const PILL =
+  'inline-flex h-9 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 text-sm font-medium tracking-tight text-white backdrop-blur-sm';
 
 export default function TourHero({
   title,
   subtitle,
   location,
-  rating = 4.5,
+  rating = 0,
   reviewCount = 0,
   heroImage,
   duration,
+  nightsDays,
+  groupSize,
   price,
   curatedBy = 'Galaxy Travellers Team',
+  isEnquiry = false,
 }) {
   const finalImage =
     heroImage ||
-    'https://t3.ftcdn.net/jpg/02/99/04/20/360_F_299042079_vGBD7wIlSeNl7vOevWHiL93G4koMM967.jpg';
+    '/assets/hero-travel.jpg';
   const numericPrice = Number(price);
   const hasPrice = Number.isFinite(numericPrice) && numericPrice > 0;
 
@@ -28,7 +36,7 @@ export default function TourHero({
       <Image
         src={finalImage}
         alt={title}
-        fill
+        fill sizes="100vw"
         className='object-cover '
         priority
       />
@@ -39,23 +47,16 @@ export default function TourHero({
 
       <div className='relative z-20 container mx-auto h-full w-full  flex items-center px-4 sm:px-6 lg:px-10'>
         <div className='max-w-xl md:max-w-2xl text-white space-y-4 max-lg:w-full lg:max-w-[50vw] text-wrap wrap-break-word sm:space-y-6'>
-          <div className='flex items-center gap-2 sm:gap-3 flex-nowrap'>
-            {/* Back */}
-            <Link
-              href='/tours'
-              className='inline-flex items-center gap-1 sm:gap-2 text-white/80 hover:text-white transition-colors'>
-              <ArrowLeft className='h-4 w-4 sm:h-5 sm:w-5' />
-              <span className='text-sm sm:text-base'>Back to Tours</span>
-            </Link>
+          <Breadcrumbs tone='light' items={[{ label: 'Tours', href: '/tours' }, { label: title }]} />
+          <div className='flex flex-wrap items-center gap-2 sm:gap-3'>
+            <ShareButton tone='light' title={title} text={subtitle} className='order-last' />
 
             {/* Location */}
             {location && (
-              <Badge
-                variant='secondary'
-                className='bg-white/10 text-white border-white/20 text-xs sm:text-sm py-1 px-2'>
-                <MapPin className='h-3 w-3 sm:h-4 sm:w-4 mr-1' />
+              <span className={PILL}>
+                <MapPin className='h-4 w-4 text-white/80' />
                 {location}
-              </Badge>
+              </span>
             )}
           </div>
 
@@ -73,7 +74,8 @@ export default function TourHero({
             </p>
           )}
 
-          {/* Ratings */}
+          {/* Ratings (hidden until the tour has real reviews) */}
+          {Number(reviewCount) > 0 && Number(rating) > 0 && (
           <div className='flex items-center gap-2'>
             <div className='flex items-center gap-1'>
               {[...Array(5)].map((_, i) => (
@@ -81,52 +83,59 @@ export default function TourHero({
                   key={i}
                   className={`h-4 w-4 sm:h-5 sm:w-5 ${
                     i < Math.floor(rating)
-                      ? 'fill-orange-500 text-orange-500'
+                      ? 'fill-amber-400 text-amber-400'
                       : 'text-white/40'
                   }`}
                 />
               ))}
             </div>
             <span className='text-xs sm:text-sm text-white/80'>
-              {rating} ({reviewCount} reviews)
+              {rating} ({reviewCount} {Number(reviewCount) === 1 ? 'review' : 'reviews'})
             </span>
           </div>
+          )}
 
-          {/* Duration + Price */}
-          <div
-            className={`grid gap-4 sm:gap-6 pt-2 sm:pt-4 ${
-              hasPrice ? 'grid-cols-2' : 'grid-cols-1'
-            }`}>
-            <div>
-              <p className='text-xs sm:text-sm text-white/60 uppercase mb-1'>
-                Duration
-              </p>
-              <div className='flex items-center gap-2'>
-                <Clock className='h-4 w-4 sm:h-5 sm:w-5 text-gray-100' />
-                <span className='text-lg sm:text-xl font-semibold'>
-                  {duration || '—'}
-                </span>
-              </div>
-            </div>
-
-            {hasPrice && (
-              <div>
-                <p className='text-xs sm:text-sm text-white/60 uppercase mb-1'>
-                  Price Per Person
-                </p>
-                <div className='flex items-center gap-2 text-gray-100'>
-                  <span>INR</span>
-                  <span className='text-lg sm:text-xl font-semibold text-white'>
-                    {numericPrice.toLocaleString('en-IN')}
-                  </span>
-                </div>
-              </div>
+          {/* Key facts */}
+          <ul className='flex flex-wrap gap-2 pt-1'>
+            <li className={PILL}>
+              <Clock className='h-4 w-4 text-white/80' />
+              {nightsDays ? `${nightsDays} · ${duration}` : duration || '—'}
+            </li>
+            {groupSize && groupSize !== '—' && (
+              <li className={PILL}>
+                <Users className='h-4 w-4 text-white/80' />
+                {groupSize}
+              </li>
             )}
-          </div>
+            <li className={PILL}>
+              <IndianRupee className='h-4 w-4 text-white/80' />
+              {hasPrice ? (
+                <span>
+                  From <b className='font-semibold'>₹{numericPrice.toLocaleString('en-IN')}</b> / person
+                </span>
+              ) : (
+                'Price on request'
+              )}
+            </li>
+          </ul>
 
-          <div className='md:hidden w-full mt-4'>
-            <Button className={'w-full'} asChild>
-              <Link href={`#booking`}>Book Now</Link>
+          {/* Actions */}
+          <div className='flex flex-col gap-3 pt-2 sm:flex-row'>
+            <Button size='lg' className='h-11 w-full px-6 sm:w-auto' asChild>
+              <Link href='#booking'>
+                {isEnquiry ? 'Enquire Now' : 'Book Now'}
+                <ArrowRight className='h-4 w-4' />
+              </Link>
+            </Button>
+            <Button
+              size='lg'
+              variant='outline'
+              className='h-11 w-full border-white/40 bg-white/10 px-6 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white sm:w-auto'
+              asChild>
+              <Link href='#itinerary'>
+                <Route className='h-4 w-4' />
+                View itinerary
+              </Link>
             </Button>
           </div>
 

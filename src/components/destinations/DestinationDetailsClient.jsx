@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
@@ -58,10 +59,15 @@ export default function DestinationDetailsClient({ destination }) {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.8 }}
             className="max-w-4xl"
           >
-            <h1 className="font-heading text-5xl md:text-7xl font-bold text-white mb-6 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]">
+            <Breadcrumbs
+              tone="light"
+              items={[{ label: "Destinations", href: "/destinations" }, { label: destination.title }]}
+              className="mb-5 [&_ol]:justify-center"
+            />
+            <h1 className="font-heading text-4xl md:text-6xl font-bold text-white mb-6 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]">
               {destination.title}
             </h1>
             <p className="text-xl md:text-2xl text-white/90 mb-8">
@@ -72,7 +78,7 @@ export default function DestinationDetailsClient({ destination }) {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
+            transition={{ ease: [0.22, 1, 0.36, 1], delay: 0.5, duration: 0.8 }}
             className="absolute bottom-12"
           >
             <div className="flex flex-col items-center gap-2 text-white">
@@ -101,9 +107,9 @@ export default function DestinationDetailsClient({ destination }) {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6 }}
             >
-              <h2 className="font-heading text-4xl font-bold mb-6 tracking-tight">{destination.title}</h2>
+              <h2 className="font-heading text-3xl md:text-5xl font-bold mb-6 italic tracking-wide">{destination.title}</h2>
               <p className="text-lg text-muted-foreground leading-relaxed mb-8">
                 {destination.description}
               </p>
@@ -122,7 +128,7 @@ export default function DestinationDetailsClient({ destination }) {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6, delay: 0.2 }}
               className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16"
             >
               {destination?.tours?.length > 0 && (
@@ -139,7 +145,7 @@ export default function DestinationDetailsClient({ destination }) {
               {destination?.rating && (
                 <Card className="text-center">
                   <CardContent className="pt-6">
-                    <Star className="w-8 h-8 text-yellow-400 fill-yellow-400 mx-auto mb-3" />
+                    <Star className="w-8 h-8 fill-amber-400 text-amber-400 mx-auto mb-3" />
                     <h3 className="font-semibold mb-1">
                       {destination.rating} Rating
                     </h3>
@@ -175,7 +181,7 @@ export default function DestinationDetailsClient({ destination }) {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6 }}
               className="mb-16"
             >
               <h3 className="font-heading text-3xl font-bold mb-8 tracking-tight">Experience Highlights</h3>
@@ -189,7 +195,7 @@ export default function DestinationDetailsClient({ destination }) {
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6 }}
               className="mb-16"
             >
               <div className="relative h-[320px] overflow-hidden rounded-2xl shadow-2xl sm:h-[420px] lg:h-[500px]">
@@ -209,7 +215,7 @@ export default function DestinationDetailsClient({ destination }) {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6 }}
                 className="mb-16"
               >
                 <h3 className="font-heading text-3xl font-bold mb-8 tracking-tight">About {destination.title}</h3>
@@ -235,7 +241,7 @@ export default function DestinationDetailsClient({ destination }) {
           <div className="container mx-auto px-4">
             <div className="flex items-center justify-between mb-10">
               <div>
-                <h2 className="font-heading text-3xl md:text-4xl font-bold italic tracking-wide">
+                <h2 className="font-heading text-3xl md:text-5xl font-bold italic tracking-wide">
                   Tours in {destination.title}
                 </h2>
                 <p className="text-muted-foreground mt-2">
@@ -271,7 +277,7 @@ export default function DestinationDetailsClient({ destination }) {
           <div className="container mx-auto px-4">
             <div className="flex items-center justify-between mb-10">
               <div>
-                <h2 className="font-heading text-3xl md:text-4xl font-bold italic tracking-wide">
+                <h2 className="font-heading text-3xl md:text-5xl font-bold italic tracking-wide">
                   Stories from {destination.title}
                 </h2>
                 <p className="text-muted-foreground mt-2">

@@ -18,7 +18,7 @@ export const MapDestinationCard = ({ id, name, tag, img }) => {
 
         {/* Price/Duration Badge */}
         {/* Price/Duration Badge */}
-        <div className='absolute top-4 right-4  bg-gray-100/50 bg-opacity-20 backdrop-blur-md text-black px-4 py-2 rounded-full text-md font-medium shadow-lg'>
+        <div className='absolute top-4 right-4  bg-muted/50 bg-opacity-20 backdrop-blur-md text-black px-4 py-2 rounded-full text-base font-medium shadow-lg'>
           {tag}
         </div>
 
@@ -51,12 +51,12 @@ export const MapBlogCard = ({ id, title, image, date, author, category }) => {
         {/* Category */}
 
         {/* Date and Author */}
-        <div className='text-sm text-gray-500 mb-2'>
+        <div className='text-sm text-muted-foreground mb-2'>
           {date} | By {author}
         </div>
 
         {/* Title */}
-        <h3 className='text-xl font-semibold text-gray-800 mb-4'>{title}</h3>
+        <h3 className='text-xl font-semibold text-foreground mb-4'>{title}</h3>
 
         {/* Link to full post */}
         <Link

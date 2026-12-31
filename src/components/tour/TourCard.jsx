@@ -1,7 +1,14 @@
-import { MapPin, Clock, Star } from 'lucide-react';
+import { ArrowUpRight, Clock, MapPin, Star } from 'lucide-react';
 import Link from 'next/link';
 import { formatTourPlaceShort, formatTourTitle } from '@/lib/tourText';
 import SafeImage from '@/components/common/SafeImage';
+
+// "4N/5D" already carries its unit; plain numbers get "Days".
+const formatDuration = (d) => {
+  const v = String(d ?? '').trim();
+  if (!v) return '';
+  return /^\d+$/.test(v) ? `${v} ${v === '1' ? 'Day' : 'Days'}` : v;
+};
 
 export const TourCard = ({ tour }) => {
   const priceValue = Number(tour?.details?.pricePerPerson);
@@ -10,9 +17,10 @@ export const TourCard = ({ tour }) => {
   const displayPlace = formatTourPlaceShort(tour?.place, displayTitle);
 
   return (
-    <Link href={`/tour/${tour.slug}`} className='group block'>
-      <div className='relative h-[400px] rounded-2xl overflow-hidden border border-border/50 bg-card/70 backdrop-blur-sm transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl'>
-        {/* Background Image */}
+    <Link
+      href={`/tour/${tour.slug}`}
+      className='group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2'>
+      <div className='relative h-[400px] overflow-hidden rounded-2xl border border-border/50 bg-muted transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-lg'>
         <SafeImage
           src={tour.heroImg}
           seed={tour.slug || tour.title}
@@ -22,61 +30,49 @@ export const TourCard = ({ tour }) => {
           sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
         />
 
-        {/* Gradient Overlay */}
-        <div className='absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent' />
-        <div className='absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/50' />
+        {/* Readable text area at the bottom, light touch at the top for the pill */}
+        <div className='absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-black/10' />
 
-        {/* Content */}
-        <div className='absolute inset-0 p-6 flex flex-col justify-between'>
-          {/* Location */}
-          <div className='flex items-center gap-1.5 bg-background/70 backdrop-blur-sm border border-white/20 w-fit pr-4 pl-2 py-1 rounded-full text-black text-xs shadow-sm group-hover:bg-white/80 group-hover:text-foreground group-hover:border-transparent'>
-            <MapPin className='h-3 w-3' />
-            <span className='max-w-[210px] truncate' title={displayPlace}>
-              {displayPlace}
+        <div className='absolute inset-0 flex flex-col justify-between p-5'>
+          <div className='flex items-start justify-between gap-3'>
+            <span className='inline-flex h-7 min-w-0 items-center gap-1.5 rounded-full border border-white/25 bg-black/30 px-3 text-xs font-medium text-white backdrop-blur-sm'>
+              <MapPin className='h-3.5 w-3.5 shrink-0' />
+              <span className='max-w-[180px] truncate' title={displayPlace}>
+                {displayPlace}
+              </span>
+            </span>
+            <span className='grid h-9 w-9 shrink-0 translate-y-1 place-items-center rounded-full bg-white text-primary opacity-0 shadow-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100'>
+              <ArrowUpRight className='h-4 w-4' />
             </span>
           </div>
 
-          {/* Bottom Content */}
-          <div className='space-y-3'>
-            {/* Title */}
-            <h3 className='font-heading text-xl text-white md:text-xl font-semibold drop-shadow group-hover:text-white'>
+          <div>
+            {Number(tour.reviews) > 0 && Number(tour.rating) > 0 && (
+              <div className='mb-2 flex items-center gap-1.5 text-xs text-white/90'>
+                <Star className='h-3.5 w-3.5 fill-amber-400 text-amber-400' />
+                <span className='font-semibold'>{tour.rating}</span>
+                <span className='text-white/70'>({tour.reviews})</span>
+              </div>
+            )}
+
+            <h3 className='line-clamp-2 font-heading text-xl font-semibold leading-snug text-white drop-shadow'>
               {displayTitle}
             </h3>
 
-            {/* Rating */}
-            <div className='font-heading text-xl font-bold text-white md:text-xl'>
-              <div className='flex items-center gap-1'>
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-4 w-4 ${
-                      i < Math.floor(tour.rating)
-                        ? 'fill-amber-400 text-amber-400'
-                        : 'text-white/40'
-                    }`}
-                  />
-                ))}
-              </div>
-              <span className='text-white text-xs'>
-                {tour.rating} ({tour.reviews})
-              </span>
-            </div>
-
-            {/* Duration & Price */}
-            <div className='flex items-center justify-between pt-2 border-t border-white/20'>
-              <div className='flex items-center gap-1.5 text-white/90'>
+            <div className='mt-4 flex items-end justify-between gap-3 border-t border-white/20 pt-3'>
+              <span className='inline-flex items-center gap-1.5 text-sm font-medium text-white/90'>
                 <Clock className='h-4 w-4' />
-                <span className='text-sm'>{tour.details?.duration} Days</span>
-              </div>
+                {formatDuration(tour.details?.duration) || '—'}
+              </span>
               {hasPrice ? (
-                <div className='text-right'>
-                  <p className='text-sm text-white/70'>From</p>
-                  <p className='text-xl font-bold text-white'>
-                    {`Rs. ${priceValue.toLocaleString()}`}
-                  </p>
-                </div>
+                <span className='text-right leading-tight'>
+                  <span className='block text-[11px] text-white/70'>From</span>
+                  <span className='text-lg font-bold text-white'>
+                    ₹{priceValue.toLocaleString('en-IN')}
+                  </span>
+                </span>
               ) : (
-                <div />
+                <span className='text-xs font-medium text-white/75'>Price on request</span>
               )}
             </div>
           </div>

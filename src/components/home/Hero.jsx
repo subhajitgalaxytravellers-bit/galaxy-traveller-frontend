@@ -41,8 +41,6 @@ const Hero = ({ slides = [] }) => {
     return () => emblaApi?.off('select', onSelect);
   }, [emblaApi]);
 
-  console.log(slides);
-
   return (
     <section className='relative h-screen overflow-hidden'>
       {/* Carousel */}
@@ -55,7 +53,7 @@ const Hero = ({ slides = [] }) => {
                 <Image
                   src={slide.image || slide.heroImg}
                   alt={slide.title}
-                  fill
+                  fill sizes="100vw"
                   className='object-cover'
                   priority={index === 0}
                 />
@@ -70,11 +68,17 @@ const Hero = ({ slides = [] }) => {
                       Get unforgettable pleasure with us
                     </p>
 
-                    <h1 className='font-heading text-4xl md:text-6xl lg:text-7xl font-bold mb-5 leading-tight italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
-                      {slide.title}
-                      <br />
-                      <span className='text-secondary'>{slide.subtitle}</span>
-                    </h1>
+                    {/* Only the first slide is the page's H1; the rest are H2s. */}
+                    {(() => {
+                      const Heading = index === 0 ? 'h1' : 'h2';
+                      return (
+                        <Heading className='font-heading text-4xl md:text-6xl lg:text-7xl font-bold mb-5 leading-tight italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
+                          {slide.title}
+                          <br />
+                          <span className='text-secondary'>{slide.subtitle}</span>
+                        </Heading>
+                      );
+                    })()}
 
                     <p className='text-base md:text-lg mb-10 opacity-90 max-w-2xl mx-auto'>
                       {slide.description}
@@ -108,9 +112,10 @@ const Hero = ({ slides = [] }) => {
       {/* Left arrow */}
       {slides.length > 1 && (
         <button
+          type='button'
+          aria-label='Previous slide'
           onClick={scrollPrev}
-          className='hidden lg:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 
-          items-center justify-center transition-all text-white group'>
+          className='hidden lg:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 items-center justify-center transition-all text-white group'>
           <ChevronLeft className='w-6 h-6 group-hover:-translate-x-1 transition-transform' />
         </button>
       )}
@@ -118,9 +123,10 @@ const Hero = ({ slides = [] }) => {
       {/* Right arrow */}
       {slides.length > 1 && (
         <button
+          type='button'
+          aria-label='Next slide'
           onClick={scrollNext}
-          className='hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 
-          items-center justify-center transition-all text-white group'>
+          className='hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 items-center justify-center transition-all text-white group'>
           <ChevronRight className='w-6 h-6 group-hover:translate-x-1 transition-transform' />
         </button>
       )}
@@ -130,6 +136,9 @@ const Hero = ({ slides = [] }) => {
         {slides.map((_, index) => (
           <button
             key={index}
+            type='button'
+            aria-label={`Go to slide ${index + 1}`}
+            aria-current={selectedIndex === index ? 'true' : undefined}
             onClick={() => scrollTo(index)}
             className={`h-2 rounded-full transition-all ${
               selectedIndex === index

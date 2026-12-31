@@ -58,8 +58,7 @@ const CategoryCarousel = () => {
         {duplicatedItems.map((item, i) => (
           <div
             key={i}
-            className="flex-shrink-0 my-auto w-64 h-64 mx-2 relative rounded-lg overflow-hidden cursor-pointer
-                     hover:scale-105 transition-transform duration-300"
+            className="flex-shrink-0 my-auto w-64 h-64 mx-2 relative rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform duration-300"
             style={{
               backgroundImage: `url(${item.image})`,
               backgroundSize: "cover",

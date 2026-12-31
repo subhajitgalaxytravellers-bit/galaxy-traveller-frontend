@@ -12,7 +12,7 @@ const ImageCollage = ({ img1, img2, img3 }) => {
           width={600}
           height={600}
           quality={90}
-          className="h-[15rem] w-auto object-cover aspect-square shadow-lg group-hover:scale-110 transition-transform duration-500"
+          className="h-[15rem] w-auto object-cover aspect-square shadow-lg group-hover:scale-105 transition-transform duration-500"
         />
       </div>
       <div className="flex flex-col gap-2 ">
@@ -24,7 +24,7 @@ const ImageCollage = ({ img1, img2, img3 }) => {
             width={800}
             height={800}
             quality={90}
-            className="h-[20rem] w-[25rem] aspect-square object-cover rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-500"
+            className="h-[20rem] w-[25rem] aspect-square object-cover rounded-xl shadow-lg group-hover:scale-105 transition-transform duration-500"
           />
         </div>
 
@@ -36,7 +36,7 @@ const ImageCollage = ({ img1, img2, img3 }) => {
             width={400}
             height={400}
             quality={90}
-            className="h-[10rem] w-[10rem] aspect-square object-cover rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-500"
+            className="h-[10rem] w-[10rem] aspect-square object-cover rounded-xl shadow-lg group-hover:scale-105 transition-transform duration-500"
           />
         </div>
       </div>

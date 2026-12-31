@@ -10,32 +10,25 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { MapPin, Compass, Clock, DollarSign, Search } from 'lucide-react';
+import { MapPin, Clock, Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 const durationOptions = ['1', '3', '5', '7', '14', '30', '60', '90', '120']; // SAME AS ToursClient FILTERS
-const typeOptions = ['fixed_date', 'selectable_date', 'both'];
-const typeLabels = {
-  fixed_date: 'Fixed Dates',
-  selectable_date: 'Flexible Dates',
-  both: 'Fixed + Flexible',
-};
+// Travel Style and Budget fields were removed: every tour is currently an
+// enquiry tour without a price or date type, so those filters always returned
+// zero results. Re-add them once tours carry prices and tourType values.
 
 const SearchBar = ({ hasHero = false }) => {
   const router = useRouter();
 
   const [place, setPlace] = useState('');
-  const [tourType, setTourType] = useState('');
   const [duration, setDuration] = useState('');
-  const [maxBudget, setMaxBudget] = useState('');
 
   const handleSearch = () => {
     const query = new URLSearchParams();
 
     if (place.trim()) query.append('search', place.trim());
-    if (tourType) query.append('category', tourType); // backend expects "category"
     if (duration) query.append('duration', duration);
-    if (maxBudget) query.append('max', maxBudget);
 
     router.push(`/tours?${query.toString()}`);
   };
@@ -47,47 +40,26 @@ const SearchBar = ({ hasHero = false }) => {
       }`}>
       <div className='container mx-auto px-4'>
         <div className='bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-6xl mx-auto'>
-          <div className='grid grid-cols-1 md:grid-cols-5 gap-4'>
+          <div className='grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] gap-4'>
             {/* PLACE INPUT */}
             <div className='space-y-2 w-full'>
-              <label className='text-sm font-medium text-muted-foreground flex items-center gap-2'>
+              <label
+                htmlFor='home-search-place'
+                className='text-sm font-medium text-muted-foreground flex items-center gap-2'>
                 <MapPin className='w-4 h-4 text-primary' />
                 Destination
               </label>
               <Input
+                id='home-search-place'
                 value={place}
                 onChange={(e) => setPlace(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleSearch();
+                }}
+                enterKeyHint='search'
                 placeholder='Enter place...'
                 className='h-12 '
               />
-            </div>
-
-            {/* TOUR TYPE */}
-            <div className='space-y-2 w-full'>
-              <label className='text-sm font-medium text-muted-foreground flex items-center gap-2'>
-                <Compass className='w-4 h-4 text-primary' />
-                Travel Style
-              </label>
-              <Select onValueChange={setTourType}>
-                <SelectTrigger
-                  style={{ height: '3rem !important' }}
-                  className='w-full'>
-                  <SelectValue
-                    className='h-12 py-4 w-full'
-                    placeholder='Select Type'
-                  />
-                </SelectTrigger>
-                <SelectContent>
-                  {typeOptions.map((t) => (
-                    <SelectItem
-                      key={t}
-                      value={t}
-                      className='focus:bg-primary focus:text-primary-foreground'>
-                      {typeLabels[t] || t.replace('_', ' ')}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
             </div>
 
             {/* DURATION (same as ToursClient filter) */}
@@ -113,24 +85,6 @@ const SearchBar = ({ hasHero = false }) => {
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-
-            {/* BUDGET INPUTS */}
-            <div className='space-y-2  w-full'>
-              <label className='text-sm font-medium text-muted-foreground flex items-center gap-2'>
-                <DollarSign className='w-4 h-4 text-primary' />
-                Budget (₹)
-              </label>
-
-              <div className='flex h-12 gap-2'>
-                <Input
-                  type='number'
-                  placeholder='Total Budget'
-                  className='h-12'
-                  value={maxBudget}
-                  onChange={(e) => setMaxBudget(e.target.value)}
-                />
-              </div>
             </div>
 
             {/* SEARCH BUTTON */}

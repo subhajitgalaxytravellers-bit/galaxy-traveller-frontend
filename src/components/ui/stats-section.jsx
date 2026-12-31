@@ -22,7 +22,7 @@ export default function StatsSection({ stats }) {
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6, delay: (index % 4) * 0.08 }}
                 viewport={{ once: true }}
                 className="flex flex-col items-center justify-center p-6 bg-card border rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 group hover:-translate-y-1"
               >

@@ -19,7 +19,7 @@ export const DestinationCard = ({ destination }) => {
           )}
           alt={destination.title}
           fill
-          className='object-cover transition-transform duration-700 group-hover:scale-110'
+          className='object-cover transition-transform duration-700 group-hover:scale-105'
           sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px'
         />
 
@@ -78,7 +78,7 @@ export const DestinationCard = ({ destination }) => {
                 <div className='text-right'>
                   <p className='text-xs text-white/70'>Starting from</p>
                   <p className='text-lg font-bold text-white'>
-                    Rs. {destination.startingPrice.toLocaleString()}
+                    Rs. {destination.startingPrice.toLocaleString('en-IN')}
                   </p>
                 </div>
               ) : null}

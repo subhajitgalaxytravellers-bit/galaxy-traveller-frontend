@@ -9,7 +9,7 @@ export default function ReviewCard({ img, review, user, location, rating }) {
   return (
     <motion.div
       whileHover={{ scale: 1.03 }}
-      transition={{ type: "spring", stiffness: 300 }}
+      transition={{ type: "spring", stiffness: 260, damping: 30 }}
       className="h-full w-full max-w-md mx-auto"
     >
       <Card className="relative w-full overflow-hidden rounded-2xl shadow-lg border-none aspect-[3/4] sm:aspect-[4/5]">
@@ -40,7 +40,7 @@ export default function ReviewCard({ img, review, user, location, rating }) {
                 size={16}
                 className={
                   i < rating
-                    ? "fill-yellow-400 text-yellow-400"
+                    ? "fill-amber-400 text-amber-400"
                     : "text-gray-400"
                 }
               />

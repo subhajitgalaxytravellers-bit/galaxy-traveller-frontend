@@ -139,12 +139,11 @@ export default function DestinationsClient({ continents }) {
     <>
       {/* HERO SECTION */}
       <section className='relative h-[70vh] min-h-[420px] md:h-[70vh] md:min-h-[420px] flex items-center justify-center overflow-hidden'>
-        <div className='absolute inset-0 bg-linear-to-br from-primary/20 via-background to-accent/20' />
         <div className='relative z-20 text-center px-4'>
-          <h1 className='font-heading text-3xl md:text-5xl font-bold text-white mb-4 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
+          <h1 className='font-heading text-4xl md:text-6xl font-bold text-white mb-4 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
             Feel the Adventure of a Lifetime
           </h1>
-          <p className='text-base md:text-lg text-gray-300 max-w-2xl mx-auto'>
+          <p className='text-base md:text-lg text-white/85 max-w-2xl mx-auto'>
             Explore our destinations and embark on unforgettable journeys
           </p>
         </div>
@@ -152,7 +151,7 @@ export default function DestinationsClient({ continents }) {
         <Image
           src='/hero/destinations.jpeg'
           alt='Destinations Hero'
-          fill
+          fill sizes="100vw"
           className='object-cover'
           priority
         />
@@ -286,7 +285,7 @@ export default function DestinationsClient({ continents }) {
                                 }
                                 alt={destination.title}
                                 fill
-                                className='object-cover group-hover:scale-110 transition-transform duration-500'
+                                className='object-cover group-hover:scale-105 transition-transform duration-500'
                                 sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
                                 loading='lazy'
                               />
@@ -297,10 +296,7 @@ export default function DestinationsClient({ continents }) {
                                 <div className='flex items-center gap-2 mb-2'>
                                   <MapPin className='w-4 h-4' />
                                   <span className='text-sm font-medium'>
-                                    {destination.tourCount ??
-                                      destination.tours?.length ??
-                                      0}{' '}
-                                    Tours
+                                    {(() => { const c = Number(destination.tourCount ?? destination.tours?.length ?? 0); return c > 0 ? `${c} Tours` : 'Explore'; })()}
                                   </span>
                                 </div>
 
@@ -312,7 +308,7 @@ export default function DestinationsClient({ continents }) {
                                   <div className='flex items-center gap-1'>
                                     <span className='font-semibold'>
                                       Starting from{' '}
-                                      {Number(destination.startingPrice).toLocaleString()}
+                                      {Number(destination.startingPrice).toLocaleString('en-IN')}
                                     </span>
                                   </div>
                                 )}
@@ -332,10 +328,7 @@ export default function DestinationsClient({ continents }) {
                                   <div className='flex items-center gap-3 text-white'>
                                     <MapPin className='w-5 h-5' />
                                     <span className='text-sm font-medium'>
-                                      {destination.tourCount ??
-                                        destination.tours?.length ??
-                                        0}{' '}
-                                      Available Tours
+                                      {(() => { const c = Number(destination.tourCount ?? destination.tours?.length ?? 0); return c > 0 ? `${c} Available Tours` : 'Explore this destination'; })()}
                                     </span>
                                   </div>
 
@@ -344,7 +337,7 @@ export default function DestinationsClient({ continents }) {
                                       <IndianRupee className='w-5 h-5 text-white' />
                                       <span className='text-sm font-medium'>
                                         Starting from{' '}
-                                        {Number(destination.startingPrice).toLocaleString()}
+                                        {Number(destination.startingPrice).toLocaleString('en-IN')}
                                       </span>
                                     </div>
                                   )}
@@ -357,9 +350,9 @@ export default function DestinationsClient({ continents }) {
                                     </div> */}
                                 </div>
 
-                                <button className='mt-6 w-full bg-white text-primary font-semibold py-3 rounded-lg hover:bg-white/90 transition-colors'>
+                                <span className='mt-6 flex h-11 w-full items-center justify-center rounded-full bg-white font-sans font-semibold tracking-tight text-primary transition-colors group-hover:bg-white/90'>
                                   Explore
-                                </button>
+                                </span>
                               </div>
                             </div>
                           </CardContent>

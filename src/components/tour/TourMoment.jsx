@@ -5,13 +5,13 @@ import { Card, CardContent } from "../ui/card";
 export default function TourMoments({ moments }) {
   return (
     <div className="space-y-6 mb-6">
-      <h2 className="font-heading text-2xl font-bold mb-6 tracking-tight">Memorable Moments</h2>
+      <h2 className="font-heading text-2xl font-semibold mb-6 tracking-tight">Memorable Moments</h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {moments.map((moment, index) => (
           <Card
             key={index}
-            className="border border-card-border p-0 border-gray-100 hover-elevate group overflow-hidden"
+            className="border border-card-border p-0 border-border hover-elevate group overflow-hidden"
           >
             <CardContent className="p-0">
               <div className="relative">

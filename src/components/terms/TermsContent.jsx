@@ -5,8 +5,9 @@ import { ChevronLeft, ArrowDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function TermsContent({ sections }) {
-  const lastUpdated = new Date().toLocaleDateString("en-US", {
+export default function TermsContent({ sections = [], updatedAt }) {
+  // Show the real last-edit date from the CMS, not today's date.
+  const lastUpdated = updatedAt && new Date(updatedAt).toLocaleDateString("en-IN", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -19,7 +20,7 @@ export default function TermsContent({ sections }) {
         <Image
           src="/assets/polices-bg.jpeg"
           alt="Terms & Conditions"
-          fill
+          fill sizes="100vw"
           className="object-cover"
           priority
         />
@@ -29,22 +30,24 @@ export default function TermsContent({ sections }) {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.8 }}
             className="max-w-4xl"
           >
-            <h1 className="font-heading text-5xl md:text-7xl font-bold text-white mb-6 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]">
+            <h1 className="font-heading text-4xl md:text-6xl font-bold text-white mb-4 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]">
               Terms &amp; Conditions
             </h1>
-            <p className="text-xl md:text-2xl text-white/90 mb-4">
+            <p className="text-base md:text-lg text-white/85 max-w-2xl mx-auto mb-4">
               Please read carefully before using our services
             </p>
-            <p className="text-sm text-white/70">Last Updated: {lastUpdated}</p>
+            {lastUpdated && (
+              <p className="text-sm text-white/70">Last Updated: {lastUpdated}</p>
+            )}
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
+            transition={{ ease: [0.22, 1, 0.36, 1], delay: 0.5, duration: 0.8 }}
             className="absolute bottom-12"
           >
             <span className="text-sm text-white">Scroll</span>
@@ -65,18 +68,29 @@ export default function TermsContent({ sections }) {
           </Link>
 
           <div className="prose prose-lg max-w-none text-muted-foreground wrap-break-word">
+            {sections.length === 0 && (
+              <p className="leading-relaxed">
+                This page is being updated. For any questions, please{' '}
+                <Link href="/contact" className="text-primary underline">
+                  contact us
+                </Link>
+                .
+              </p>
+            )}
             {sections.map((section, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6, delay: (index % 4) * 0.08 }}
                 className="mb-10"
               >
-                <h2 className="font-heading text-2xl font-bold text-foreground mb-4 tracking-tight">
-                  {section.title}
-                </h2>
+                {section.title && (
+                  <h2 className="font-heading text-2xl font-bold text-foreground mb-4 tracking-tight">
+                    {section.title}
+                  </h2>
+                )}
 
                 {section.paragraphs.map((p, i) => (
                   <p key={i} className="leading-relaxed mb-4">

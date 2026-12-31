@@ -29,7 +29,7 @@ export default function ScrollToTop() {
 
   return (
     <div
-      className={`fixed bottom-[88px] right-6 z-50 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed bottom-[calc(88px+var(--fab-offset,0px))] right-6 z-50 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         showScrollTop
           ? "translate-y-0 opacity-100 visible"
           : "translate-y-12 opacity-0 invisible"

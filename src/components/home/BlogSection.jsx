@@ -1,4 +1,5 @@
 'use client';
+import { Reveal } from '@/components/common/Reveal';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -54,29 +55,28 @@ const BlogSection = ({ blogPosts = blogPost }) => {
     <section className='py-24 bg-muted/30'>
       <div className='container mx-auto px-4'>
         {/* Header */}
-        <div className='text-center mb-16 opacity-0 animate-fade-in-up'>
+        <Reveal className='text-center mb-16'>
           <p className='text-primary font-semibold mb-2 uppercase tracking-wider'>
             Travel Insights
           </p>
-          <h2 className='font-heading text-4xl md:text-5xl font-bold mb-4 italic tracking-wide'>
+          <h2 className='font-heading text-3xl md:text-5xl font-bold mb-4 italic tracking-wide'>
             Latest from Our Blog
           </h2>
           <p className='text-muted-foreground text-lg max-w-2xl mx-auto'>
             Discover travel tips, destination guides, and inspiring stories from
             around the world
           </p>
-        </div>
+        </Reveal>
 
         {/* Blog Grid */}
         <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
           {blogPosts.slice(0, 6).map((post, index) => {
-            console.log(post.createdAt);
             const { day, month, year } = formatDate(post?.createdAt);
             return (
-              <div
+              <Reveal
                 key={index}
-                className='opacity-0 animate-fade-in-up h-full'
-                style={{ animationDelay: `${index * 0.1}s` }}>
+                className='h-full'
+                delay={(index % 3) * 0.08}>
                 <a href={`/blog/${post.slug}`} className='block h-full'>
                   <Card className='group p-0 overflow-hidden border-0 card-shadow hover:hover-shadow transition-all duration-300 cursor-pointer relative h-full flex flex-col'>
                     <CardContent className='p-0 h-full flex flex-col'>
@@ -89,7 +89,7 @@ const BlogSection = ({ blogPosts = blogPost }) => {
                           )}
                           alt={post.title}
                           fill
-                          className='object-cover group-hover:scale-110 transition-transform duration-500'
+                          className='object-cover group-hover:scale-105 transition-transform duration-500'
                           sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
                         />
                         {/* {post.categories?.length > 0 && (
@@ -128,10 +128,10 @@ const BlogSection = ({ blogPosts = blogPost }) => {
                         </p>
 
                         {/* Footer */}
-                        <div className='flex items-center justify-between pt-4 border-t border-border mt-auto'>
-                          <div className='flex items-center gap-2'>
-                            <User className='w-4 h-4 text-primary' />
-                            <span className='text-sm font-medium'>
+                        <div className='flex items-center justify-between gap-3 pt-4 border-t border-border mt-auto'>
+                          <div className='flex min-w-0 items-center gap-2'>
+                            <User className='w-4 h-4 shrink-0 text-primary' />
+                            <span className='truncate text-sm font-medium text-muted-foreground'>
                               {post.author}
                             </span>
                           </div>
@@ -140,7 +140,7 @@ const BlogSection = ({ blogPosts = blogPost }) => {
                             onClick={() => {
                               router.push(`/blog/${post.slug}`);
                             }}
-                            className='flex items-center gap-1 text-primary font-medium text-sm hover:gap-2 transition-all'>
+                            className='flex shrink-0 items-center gap-1 text-primary font-semibold text-sm hover:gap-2 transition-all'>
                             Read More
                             <ArrowRight className='w-4 h-4' />
                           </button>
@@ -154,15 +154,13 @@ const BlogSection = ({ blogPosts = blogPost }) => {
                     />
                   </Card>
                 </a>
-              </div>
+              </Reveal>
             );
           })}
         </div>
 
         {/* View All */}
-        <div
-          className='text-center mt-12 opacity-0 animate-fade-in-up'
-          style={{ animationDelay: '0.4s' }}>
+        <Reveal className='text-center mt-12'>
           <Button
             onClick={() => {
               router.push('/blogs');
@@ -172,7 +170,7 @@ const BlogSection = ({ blogPosts = blogPost }) => {
             className='px-8 border-primary text-primary hover:text-white hover:bg-primary transition-colors duration-200'>
             View All Articles
           </Button>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

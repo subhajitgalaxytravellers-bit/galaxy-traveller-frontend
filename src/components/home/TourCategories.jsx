@@ -51,14 +51,14 @@ export default function TourCategories({ groups = [] }) {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6 }}
           viewport={{ once: true, amount: 0.3 }}
           className="text-center mb-14"
         >
           <p className="text-primary font-semibold mb-2 uppercase tracking-wider text-sm">
             Explore By Category
           </p>
-          <h2 className="font-heading text-4xl md:text-5xl font-bold mb-4 italic tracking-wide">
+          <h2 className="font-heading text-3xl md:text-5xl font-bold mb-4 italic tracking-wide">
             Find Your Perfect Trip
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -88,7 +88,7 @@ export default function TourCategories({ groups = [] }) {
                     alt={group.name || group.tag}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110 z-0"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105 z-0"
                   />
                 ) : (
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-primary/60 z-0" />

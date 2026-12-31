@@ -1,43 +1,13 @@
 import FlyersClient from "@/components/flyer/FlyersClient";
 import { getFlyers } from "@/lib/flyers";
+import { staticMetadata } from '@/lib/seo';
 
 export async function generateMetadata() {
-  const API_BASE = (process.env.NEXT_PUBLIC_BASE_API || "").replace(/\/$/, "");
-
-  let title = "Flyers | Galaxy Travellers";
-  let description = "Explore promotional travel flyers";
-  let shareImage = "/opengraph-flyers.jpg";
-
-  try {
-    const res = await fetch(`${API_BASE}/api/site_global`, {
-      cache: "force-cache",
-      next: { revalidate: 900 },
-    });
-    const data = await res.json();
-    const seo = data?.data?.defaultSeo || {};
-    title = seo.metaTitle || title;
-    description = seo.metaDescription || description;
-    shareImage = seo.shareImage || shareImage;
-  } catch (e) {
-    // fallback to defaults
-  }
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      url: `${process.env.NEXT_PUBLIC_URL || ""}/flyer`,
-      images: [{ url: shareImage, width: 1200, height: 630 }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [shareImage],
-    },
-  };
+  return staticMetadata({
+    title: "Travel Offers & Flyers",
+    description: "Latest travel offers, packages and promotional flyers from Galaxy Travellers.",
+    path: "/flyer"
+  });
 }
 
 export default async function Page() {

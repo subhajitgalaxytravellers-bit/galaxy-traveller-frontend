@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 export default function UserCard({ avatar, name, description, id, slug }) {
   return (
-    <Card className="w-full   border border-gray-100 rounded-lg shadow-sm my-6 py-4  ">
+    <Card className="w-full   border border-border rounded-lg shadow-sm my-6 py-4  ">
       <CardContent className="flex  gap-3 space-y-3 justify-center items-center">
         {/* Avatar */}
 
@@ -14,7 +14,7 @@ export default function UserCard({ avatar, name, description, id, slug }) {
             alt={name}
           />
           <AvatarFallback
-            className={"text-white rounded-sm bg-gray-800 w-full h-full"}
+            className={"text-white rounded-sm bg-primary w-full h-full"}
           >
             {name?.charAt(0)?.toUpperCase()}
           </AvatarFallback>
@@ -29,7 +29,7 @@ export default function UserCard({ avatar, name, description, id, slug }) {
           </p>
           <a
             href={`/creator/${slug}`}
-            className="text-sm text-orange-500  font-medium "
+            className="text-sm text-amber-600  font-medium "
           >
             View Profile
           </a>

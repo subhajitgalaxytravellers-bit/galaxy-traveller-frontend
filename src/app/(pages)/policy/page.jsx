@@ -1,17 +1,13 @@
 import PolicyContent from "@/components/policy/PolicyContent";
 import { parsePolicy } from "@/lib/policy";
+import { staticMetadata } from '@/lib/seo';
 
 export async function generateMetadata() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_API}/api/policy`, {
-    cache: "force-cache",
-    next: { revalidate: 3600 },
+  return staticMetadata({
+    title: "Privacy Policy",
+    description: "How Galaxy Travellers collects, uses and protects your personal information.",
+    path: "/policy"
   });
-  const data = await res.json();
-
-  return {
-    title: "Privacy Policy | TravelWonder",
-    description: data.policies?.slice(0, 150) || "",
-  };
 }
 
 async function getPolicy() {
@@ -23,8 +19,8 @@ async function getPolicy() {
 }
 
 export default async function PrivacyPolicyPage() {
-  const { policies } = await getPolicy();
+  const { policies, updatedAt } = await getPolicy();
   const sections = parsePolicy(policies);
 
-  return <PolicyContent sections={sections} />;
+  return <PolicyContent sections={sections} updatedAt={updatedAt} />;
 }

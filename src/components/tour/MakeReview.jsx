@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '../ui/dialog';
-import { Star, Upload, X, Image as ImageIcon } from 'lucide-react';
+import { Star, Upload, X, Image as ImageIcon, PenLine, Info, MessageSquareQuote } from 'lucide-react';
 import AuthDialog from '../Auth/authDialog';
 import { Base_Url } from '@/api/client';
 import Image from 'next/image';
@@ -64,9 +64,10 @@ async function uploadFileToGCS(file, folder, token) {
   return publicUrl;
 }
 
-export default function MakeReview({ tourIdOrSlug }) {
+export default function MakeReview({ tourIdOrSlug, empty = false }) {
   // auth
   const [authOpen, setAuthOpen] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
   const [token, setToken] = useState('');
   const [currentUser, setCurrentUser] = useState(null);
   const pendingSubmitRef = useRef(false);
@@ -238,7 +239,7 @@ export default function MakeReview({ tourIdOrSlug }) {
           className={`h-6 w-6 transition-colors ${
             i < (hoveredRating || rating)
               ? 'fill-primary text-primary'
-              : 'text-gray-300 hover:text-primary'
+              : 'text-muted-foreground/40 hover:text-primary'
           }`}
         />
       </button>
@@ -252,27 +253,57 @@ export default function MakeReview({ tourIdOrSlug }) {
         onAuthSuccess={onAuthSuccess}
       />
 
-      <Card className='p-0 py-6 mt-4 border border-gray-100 mb-8 w-full mx-auto sm:px-4'>
-        <CardHeader className='px-4 sm:px-6'>
-          <CardTitle className='font-heading text-lg sm:text-xl font-semibold tracking-tight'>
-            Write a Review
-          </CardTitle>
-          <p className='text-sm text-muted-foreground'>
-            Share your experience with other travelers
-          </p>
+      <Card className='gap-0 p-0 py-5 mt-4 rounded-2xl border border-border bg-card shadow-xs mb-2 w-full mx-auto'>
+        <CardHeader className='flex flex-col gap-4 space-y-0 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-6'>
+          <div className='flex items-center gap-4'>
+            <span className='grid h-12 w-12 shrink-0 place-items-center rounded-full bg-amber-50 text-amber-500'>
+              <MessageSquareQuote className='h-6 w-6' strokeWidth={1.75} />
+            </span>
+            <div>
+              <CardTitle className='font-sans text-base font-medium text-foreground'>
+                {empty ? 'No reviews yet' : 'Travelled with us?'}
+              </CardTitle>
+              <p className='mt-0.5 text-sm text-muted-foreground'>
+                {empty
+                  ? 'Been on this trip? Be the first to share your experience.'
+                  : 'Share your experience to help other travellers plan.'}
+              </p>
+              {empty && (
+                <div className='mt-1.5 flex gap-0.5' aria-hidden='true'>
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star key={i} className='h-3.5 w-3.5 text-amber-300' strokeWidth={1.75} />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+          {!formOpen && (
+            <Button
+              type='button'
+              className='shrink-0 max-sm:w-full'
+              onClick={() => setFormOpen(true)}
+              aria-expanded={formOpen}>
+              <PenLine className='h-4 w-4' />
+              Write a review
+            </Button>
+          )}
         </CardHeader>
 
-        <CardContent className='px-4 sm:px-6'>
+        {formOpen && (
+        <CardContent className='px-5 sm:px-6 pt-4 animate-in fade-in-0 slide-in-from-top-2 duration-300'>
           {!token && (
-            <div className='mb-4 rounded-md border border-secondary bg-secondary/20 p-3 text-sm'>
-              You’re not signed in.{' '}
-              <button
-                type='button'
-                className='underline text-primary '
-                onClick={() => setAuthOpen(true)}>
-                Sign in to post a review
-              </button>
-              .
+            <div className='mb-4 flex items-start gap-2 rounded-lg border border-border bg-muted/50 p-3 text-sm text-muted-foreground'>
+              <Info className='mt-0.5 h-4 w-4 shrink-0 text-primary' />
+              <span>
+                You can write now; we’ll ask you to{' '}
+                <button
+                  type='button'
+                  className='font-medium text-primary underline underline-offset-2'
+                  onClick={() => setAuthOpen(true)}>
+                  sign in
+                </button>{' '}
+                before it’s posted.
+              </span>
             </div>
           )}
 
@@ -302,7 +333,7 @@ export default function MakeReview({ tourIdOrSlug }) {
                 placeholder='Enter your name'
                 required
                 data-testid='input-reviewer-name'
-                className='w-full py-3 px-4 border border-gray-100 rounded-md'
+                className='w-full py-3 px-4 border border-border rounded-md'
               />
             </div>
 
@@ -317,7 +348,7 @@ export default function MakeReview({ tourIdOrSlug }) {
                 placeholder='Summarize your experience'
                 required
                 data-testid='input-review-title'
-                className='w-full py-3 px-4 border border-gray-100 rounded-md'
+                className='w-full py-3 px-4 border border-border rounded-md'
               />
             </div>
 
@@ -333,7 +364,7 @@ export default function MakeReview({ tourIdOrSlug }) {
                 rows={4}
                 required
                 data-testid='textarea-review-content'
-                className='block wrap-anywhere  min-h-[120px] sm:min-h-[160px] resize-none py-3 px-4 border border-gray-100 rounded-md overflow-y-auto '
+                className='block wrap-anywhere  min-h-[120px] sm:min-h-[160px] resize-none py-3 px-4 border border-border rounded-md overflow-y-auto '
               />
             </div>
 
@@ -376,25 +407,25 @@ export default function MakeReview({ tourIdOrSlug }) {
                       type='button'
                       disabled={!token}
                       variant='outline'
-                      className='w-full border-dashed border-gray-200'
+                      className='w-full border-dashed border-border'
                       data-testid='button-add-images'>
                       <ImageIcon className='mr-2 h-5 w-5 text-primary' />
                       Add Photos ({uploadedImages.length}/3)
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className='border border-gray-100 max-w-sm sm:max-w-md'>
+                  <DialogContent className='border border-border max-w-sm sm:max-w-md'>
                     <DialogHeader>
                       <DialogTitle className='text-primary '>
                         Upload Images
                       </DialogTitle>
                     </DialogHeader>
                     <div className='space-y-4'>
-                      <div className='border-2 border-dashed border-gray-200 rounded-lg p-6 text-center hover:shadow-sm'>
+                      <div className='border-2 border-dashed border-border rounded-lg p-6 text-center hover:shadow-sm'>
                         <Upload className='h-8 w-8 mx-auto mb-2 text-primary' />
-                        <p className='text-sm text-gray-600 mb-2'>
+                        <p className='text-sm text-muted-foreground mb-2'>
                           Drag and drop images here, or click to select
                         </p>
-                        <p className='text-xs text-gray-400 mb-4'>
+                        <p className='text-xs text-muted-foreground mb-4'>
                           Maximum 3 images, up to 10MB each
                         </p>
                         <input
@@ -410,7 +441,7 @@ export default function MakeReview({ tourIdOrSlug }) {
                           <Button
                             type='button'
                             asChild
-                            className='px-4 py-2 text-md'>
+                            className='px-4 py-2 text-base'>
                             <span>Choose Images</span>
                           </Button>
                         </label>
@@ -423,7 +454,7 @@ export default function MakeReview({ tourIdOrSlug }) {
 
             <Button
               type='submit'
-              className='w-full py-3 text-md bg-primary  hover:bg-primary /90'
+              className='w-full py-3 text-base bg-primary  hover:bg-primary/90'
               disabled={
                 !rating ||
                 !reviewTitle ||
@@ -436,6 +467,7 @@ export default function MakeReview({ tourIdOrSlug }) {
             </Button>
           </form>
         </CardContent>
+        )}
       </Card>
     </>
   );

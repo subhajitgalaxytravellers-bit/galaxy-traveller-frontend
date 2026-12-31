@@ -1,4 +1,4 @@
-import { Poppins, Geist_Mono, Playfair_Display, DM_Serif_Display } from 'next/font/google';
+import { Poppins, Geist_Mono, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -7,6 +7,7 @@ import { ToastContainer } from 'react-toastify';
 import ReactQueryProvider from '@/providers/ReactQueryProvider';
 import WhatsAppButton from '@/components/common/Whatapp';
 import ScrollToTop from '@/components/common/ScrollToTop';
+import CookieConsent from '@/components/common/CookieConsent';
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_BASE_API ||
@@ -14,18 +15,30 @@ const API_BASE = (
   'http://localhost:8080'
 ).replace(/\/$/, '');
 
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_URL || 'https://galaxytravellers.com'
+).replace(/\/$/, '');
+
 export const metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_URL || 'https://galaxytravellers.com'
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Galaxy Travellers',
+    default: 'Galaxy Travellers - Explore the World',
     template: '%s | Galaxy Travellers',
   },
-  icons: {
-    icon: '/assets/flaticon.ico',
+  description:
+    'Galaxy Travellers plans India and international tour packages, honeymoon trips and group tours with handpicked stays and local experts.',
+  openGraph: {
+    siteName: 'Galaxy Travellers',
+    type: 'website',
+    locale: 'en_IN',
+    images: ['/opengraph-home.jpg'],
   },
+  twitter: { card: 'summary_large_image' },
 };
+
+// Only allow well-formed tracking ids into the inline scripts below.
+const safeGtmId = (v) => (/^GTM-[A-Z0-9]+$/i.test(v) ? v : '');
+const safePixelId = (v) => (/^\d{5,20}$/.test(v) ? v : '');
 
 // Keep server rendering close to the GCP backend (Mumbai)
 export const preferredRegion = ['bom1'];
@@ -45,13 +58,6 @@ const playfair = Playfair_Display({
   variable: '--font-heading',
 });
 
-const dmSerif = DM_Serif_Display({
-  subsets: ['latin'],
-  display: 'swap',
-  weight: ['400'],
-  style: ['normal', 'italic'],
-  variable: '--font-display',
-});
 
 const geistMono = Geist_Mono({
   subsets: ['latin'],
@@ -89,13 +95,42 @@ export default async function RootLayout({ children }) {
   const whatsappNumber = settings?.data?.whatsapp?.number || '';
   const footerContact = settings?.data?.footerContact || {};
   const tracking = settings?.data?.tracking || {};
-  const gtmId = String(tracking?.gtmId || '').trim();
-  const fbPixel = String(tracking?.fbPixel || '').trim();
+  const gtmId = safeGtmId(String(tracking?.gtmId || '').trim());
+  const fbPixel = safePixelId(String(tracking?.fbPixel || '').trim());
   const extraScripts = String(tracking?.extraScripts || '').trim();
   const siteGlobal = globals?.data || {};
+
+  const orgPhone = String(footerContact?.contact1 || '').replace(/\D/g, '');
+  const orgJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TravelAgency',
+    name: 'Galaxy Travellers',
+    url: SITE_URL,
+    logo: `${SITE_URL}/assets/logo.png`,
+    ...(orgPhone && {
+      telephone: orgPhone.length === 10 ? `+91${orgPhone}` : `+${orgPhone}`,
+    }),
+    ...(footerContact?.email1 && { email: footerContact.email1 }),
+    ...(footerContact?.location && {
+      address: { '@type': 'PostalAddress', streetAddress: footerContact.location, addressCountry: 'IN' },
+    }),
+    sameAs: [
+      'https://www.instagram.com/galaxytravellers_india/',
+      'https://www.facebook.com/groups/5894617260585701/',
+    ],
+  };
+
   return (
     <html lang='en' data-scroll-behavior='smooth'>
       <head>
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(orgJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+        {/* Google Consent Mode: tracking stays off until the visitor accepts (CookieConsent) */}
+        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;var c=null;try{c=localStorage.getItem('gt-consent')}catch(e){}var v=c==='granted'?'granted':'denied';gtag('consent','default',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v,wait_for_update:500});` }} />
         {gtmId && (
           // eslint-disable-next-line @next/next/next-script-for-ga
           <script
@@ -122,6 +157,7 @@ export default async function RootLayout({ children }) {
                 t.src=v;s=b.getElementsByTagName(e)[0];
                 s.parentNode.insertBefore(t,s)}(window, document,'script',
                 'https://connect.facebook.net/en_US/fbevents.js');
+                try{fbq('consent',localStorage.getItem('gt-consent')==='granted'?'grant':'revoke')}catch(e){fbq('consent','revoke')}
                 fbq('init', '${fbPixel}');
                 fbq('track', 'PageView');
               `,
@@ -134,7 +170,10 @@ export default async function RootLayout({ children }) {
       </head>
       <body
         suppressHydrationWarning
-        className={`${poppins.className} ${poppins.variable} ${playfair.variable} ${dmSerif.variable} ${geistMono.variable}`}>
+        className={`${poppins.className} ${poppins.variable} ${playfair.variable} ${geistMono.variable}`}>
+        <a href='#main-content' className='skip-link'>
+          Skip to content
+        </a>
         {gtmId && (
           <>
             <noscript>
@@ -165,7 +204,9 @@ export default async function RootLayout({ children }) {
             <Navbar />
 
             {/* PAGE CONTENT */}
-            {children}
+            <div id='main-content' tabIndex={-1} className='outline-none'>
+              {children}
+            </div>
 
             {/* FOOTER */}
             <Footer footer={footerContact} global={siteGlobal} />
@@ -175,6 +216,8 @@ export default async function RootLayout({ children }) {
 
             {/* GLOBAL SCROLL TO TOP */}
             <ScrollToTop />
+
+            <CookieConsent />
 
             <ToastContainer />
           </GoogleOAuthProvider>

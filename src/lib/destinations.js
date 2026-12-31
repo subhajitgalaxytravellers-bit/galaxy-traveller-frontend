@@ -67,7 +67,9 @@ export async function getAllDestinations() {
 }
 
 export async function getDestination(slug) {
+  // Cached for 5 minutes; the backend also triggers on-demand revalidation on edits.
   return fetchJSON(`/destinations/${slug}`, {
-    cache: "no-store", // Always fresh
+    cache: "force-cache",
+    next: { revalidate: 300 },
   });
 }

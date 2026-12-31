@@ -1,4 +1,5 @@
 'use client';
+import { Reveal } from '@/components/common/Reveal';
 
 import { useEffect, useRef, useState } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
@@ -79,12 +80,12 @@ export default function BlogListClient({ initialPage, limit = 9 }) {
     <>
       <div className='min-h-screen bg-background'>
         {/* HERO */}
-        <section className='relative h-[70vh] min-h-[420px] md:h-[70vh] md:min-h-[420px] image-overlay'>
+        <section className='relative h-[70vh] min-h-[420px] md:h-[70vh] md:min-h-[420px] overflow-hidden'>
           <div className=''>
             <Image
               src='/hero/blogs.jpeg'
               alt='Featured blog post'
-              fill
+              fill sizes="100vw"
               className='object-cover'
               priority
             />
@@ -93,10 +94,10 @@ export default function BlogListClient({ initialPage, limit = 9 }) {
             <div className='absolute inset-0 w-full justify-center z-20 px-16'>
               <div className=' mx-auto px-4 h-full justify-center text-center flex items-center  '>
                 <div className='  text-white'>
-                  <h1 className='font-heading text-3xl md:text-5xl font-bold mb-4'>
+                  <h1 className='font-heading text-4xl md:text-6xl font-bold text-white mb-4 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
                     Discover World&apos;s Cultural Treasures
                   </h1>
-                  <p className='text-base md:text-lg text-white/90 mb-6'>
+                  <p className='text-base md:text-lg text-white/85 max-w-2xl mx-auto mb-6'>
                     Journey through vibrant festivals, ancient traditions, and
                     breathtaking landscapes
                   </p>
@@ -123,7 +124,7 @@ export default function BlogListClient({ initialPage, limit = 9 }) {
 
             <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
               {blogs.map((post, index) => (
-                <div key={post._id || post.slug || index}>
+                <Reveal key={post._id || post.slug || index} delay={(index % 3) * 0.06} className='h-full'>
                   <BlogCard
                     id={post.slug}
                     title={post.title}
@@ -134,7 +135,7 @@ export default function BlogListClient({ initialPage, limit = 9 }) {
                     readTime={post.readTime}
                     author={post.author}
                   />
-                </div>
+                </Reveal>
               ))}
 
               {!isFetching && blogs.length === 0 && (

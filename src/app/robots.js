@@ -1,13 +1,17 @@
-export default function robots() {
-  const baseUrl = process.env.NEXT_PUBLIC_URL || "http://localhost:3000";
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_URL || "https://galaxytravellers.com"
+).replace(/\/$/, "");
 
+export default function robots() {
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
+        disallow: ["/bookings"],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

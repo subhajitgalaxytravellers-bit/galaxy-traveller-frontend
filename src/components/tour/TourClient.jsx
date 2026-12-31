@@ -1,4 +1,5 @@
 'use client';
+import { Reveal } from '@/components/common/Reveal';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { TourCard } from '@/components/tour/TourCard';
@@ -223,9 +224,24 @@ export default function ToursClient({ initialPage, limit: initialLimit = 6 }) {
   // ---------------------------
   // RENDER
   // ---------------------------
+  // Hide filters that cannot match anything yet (no prices / reviews /
+  // date-based tours in the data). They reappear once data exists, or
+  // when the filter is already active from the URL.
+  const showPrice =
+    priceRange[0] > 0 ||
+    priceRange[1] < PRICE_MAX ||
+    items.some((t) => Number(t?.details?.pricePerPerson) > 0);
+  const showRating =
+    ratings.length > 0 ||
+    items.some((t) => Number(t?.reviews) > 0 && Number(t?.rating) > 0);
+  const showTourType =
+    tourTypes.length > 0 ||
+    items.some((t) => tourTypeOptions.includes(t?.tourType));
+
   const renderFilters = () => (
     <div className='space-y-6'>
       {/* PRICE */}
+      {showPrice && (
       <div>
         <h4 className='text-sm font-medium mb-2'>Price Range (₹)</h4>
 
@@ -256,10 +272,11 @@ export default function ToursClient({ initialPage, limit: initialLimit = 6 }) {
         </div>
 
         <div className='text-xs mt-1 text-muted-foreground'>
-          Range: ₹{priceRange[0].toLocaleString()} – ₹
-          {priceRange[1].toLocaleString()}
+          Range: ₹{priceRange[0].toLocaleString('en-IN')} – ₹
+          {priceRange[1].toLocaleString('en-IN')}
         </div>
       </div>
+      )}
 
       {/* DURATION */}
       <div>
@@ -280,6 +297,7 @@ export default function ToursClient({ initialPage, limit: initialLimit = 6 }) {
       </div>
 
       {/* RATINGS */}
+      {showRating && (
       <div>
         <h4 className='text-sm font-medium mb-2'>Rating</h4>
         {ratingOptions.map((r) => (
@@ -297,7 +315,10 @@ export default function ToursClient({ initialPage, limit: initialLimit = 6 }) {
         ))}
       </div>
 
+      )}
+
       {/* TOUR TYPE */}
+      {showTourType && (
       <div>
         <h4 className='text-sm font-medium mb-2'>Travel Style</h4>
         {tourTypeOptions.map((t) => (
@@ -314,6 +335,7 @@ export default function ToursClient({ initialPage, limit: initialLimit = 6 }) {
           </div>
         ))}
       </div>
+      )}
     </div>
   );
 
@@ -325,17 +347,17 @@ export default function ToursClient({ initialPage, limit: initialLimit = 6 }) {
           <Image
             src='/hero/tours.jpeg'
             alt='Tours'
-            fill
+            fill sizes="100vw"
             className='object-cover'
             priority
           />
           <div className='absolute inset-0 hero-bottom-fade'></div>
 
           <div className='relative z-10 container mx-auto px-4 h-full flex flex-col justify-center text-center text-white'>
-            <h1 className='font-heading text-4xl md:text-5xl font-bold italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
+            <h1 className='font-heading text-4xl md:text-6xl font-bold text-white mb-4 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
               Discover Your Next Adventure
             </h1>
-            <p className='text-base md:text-lg mt-4'>
+            <p className='text-base md:text-lg text-white/85 max-w-2xl mx-auto'>
               Explore handpicked tours and experiences across incredible
               destinations
             </p>
@@ -350,7 +372,7 @@ export default function ToursClient({ initialPage, limit: initialLimit = 6 }) {
               <div className='sticky top-24 bg-card border rounded-xl shadow-sm overflow-hidden flex flex-col' style={{ maxHeight: 'calc(100vh - 7rem)' }}>
                 {/* Header */}
                 <div className='flex justify-between items-center px-5 py-4 border-b bg-muted/40 shrink-0'>
-                  <h3 className='font-heading font-semibold text-base tracking-tight'>Filter Tours</h3>
+                  <h3 className='font-sans font-semibold text-base tracking-tight'>Filter Tours</h3>
                   <button
                     onClick={resetFilters}
                     className='text-xs text-primary hover:underline font-medium'>
@@ -386,7 +408,7 @@ export default function ToursClient({ initialPage, limit: initialLimit = 6 }) {
                       align='end'
                       className='w-72 max-h-[70vh] overflow-y-auto p-0'>
                       <div className='flex justify-between items-center px-4 py-3 border-b bg-muted/40 sticky top-0'>
-                        <h3 className='font-heading font-semibold text-sm tracking-tight'>Filter Tours</h3>
+                        <h3 className='font-sans font-semibold text-sm tracking-tight'>Filter Tours</h3>
                         <button onClick={resetFilters} className='text-xs text-primary hover:underline font-medium'>
                           Reset all
                         </button>
@@ -401,8 +423,10 @@ export default function ToursClient({ initialPage, limit: initialLimit = 6 }) {
 
               {/* Cards */}
               <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
-                {items.map((tour) => (
-                  <TourCard key={tour._id || tour.slug} tour={tour} />
+                {items.map((tour, i) => (
+                  <Reveal key={tour._id || tour.slug} delay={(i % 3) * 0.06} className='h-full'>
+                    <TourCard tour={tour} />
+                  </Reveal>
                 ))}
 
                 {loading && (

@@ -35,6 +35,7 @@ export default function BookingsPage() {
   const [activeBooking, setActiveBooking] = useState(null);
   const [processing, setProcessing] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [needsLogin, setNeedsLogin] = useState(false);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelTarget, setCancelTarget] = useState(null);
   const [cancelReason, setCancelReason] = useState('');
@@ -46,7 +47,9 @@ export default function BookingsPage() {
 
   // load Razorpay
   useEffect(() => {
+    if (document.querySelector('script[data-razorpay-checkout]')) return;
     const script = document.createElement('script');
+    script.dataset.razorpayCheckout = '1';
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
     script.async = true;
     document.body.appendChild(script);
@@ -58,10 +61,12 @@ export default function BookingsPage() {
   const fetchBookings = async () => {
     const token = getValidToken();
     if (!token) {
+      setNeedsLogin(true);
       setAuthOpen(true);
       setLoading(false);
       return;
     }
+    setNeedsLogin(false);
     try {
       const res = await fetch(`${API_BASE}/api/booking/my`, {
         headers: { Authorization: `Bearer ${token}` },
@@ -69,6 +74,7 @@ export default function BookingsPage() {
       const data = await res.json();
       if (!res.ok && isAuthErrorResponse(res.status, data?.message)) {
         clearAuth('expired');
+        setNeedsLogin(true);
         setAuthOpen(true);
       }
       setBookings(data?.data?.items || data?.items || []);
@@ -264,11 +270,11 @@ export default function BookingsPage() {
   return (
     <div className='min-h-screen bg-background'>
       {/* HERO */}
-      <section className='relative h-[60vh] min-h-[400px] flex items-center justify-center text-center'>
+      <section className='relative h-[70vh] min-h-[420px] flex items-center justify-center text-center overflow-hidden'>
         <Image
           src='/assets/hero-blog.jpg'
           alt='Bookings'
-          fill
+          fill sizes="100vw"
           className='object-cover'
           priority
         />
@@ -277,7 +283,7 @@ export default function BookingsPage() {
           <h1 className='font-heading text-4xl md:text-6xl font-bold text-white mb-4 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
             My Bookings
           </h1>
-          <p className='text-lg md:text-xl text-white/80 max-w-2xl'>
+          <p className='text-base md:text-lg text-white/85 max-w-2xl mx-auto'>
             Track your trips, payments, and invoices in one place.
           </p>
         </div>
@@ -286,7 +292,7 @@ export default function BookingsPage() {
       <div className='container mx-auto px-4 space-y-6 py-10'>
         <div className='flex items-center justify-between'>
           <div>
-            <h2 className='font-heading text-2xl font-semibold text-foreground tracking-tight'>
+            <h2 className='font-heading text-2xl font-bold text-foreground tracking-tight'>
               All trips
             </h2>
             <p className='text-muted-foreground'>
@@ -304,6 +310,11 @@ export default function BookingsPage() {
         {loading ? (
           <div className='bg-white/60 dark:bg-card border border-border rounded-xl p-8 text-center shadow-sm'>
             <p className='text-muted-foreground'>Loading bookings...</p>
+          </div>
+        ) : needsLogin ? (
+          <div className='bg-white/60 dark:bg-card border border-border rounded-xl p-8 text-center shadow-sm'>
+            <p className='text-muted-foreground mb-3'>Please log in to see your bookings.</p>
+            <Button onClick={() => setAuthOpen(true)}>Log in</Button>
           </div>
         ) : bookings.length === 0 ? (
           <div className='bg-white/60 dark:bg-card border border-border rounded-xl p-8 text-center shadow-sm'>

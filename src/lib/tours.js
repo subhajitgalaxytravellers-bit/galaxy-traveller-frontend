@@ -22,6 +22,39 @@ export async function getTour(slug) {
   return json?.data || null;
 }
 
+// Up to 4 other tours for the same place (search by place, then by its first word).
+export async function getSimilarTours(apiTour, limit = 4) {
+  const place = String(apiTour?.place || '').trim();
+  if (!place) return [];
+  const pick = (t) => ({
+    _id: t._id,
+    slug: t.slug,
+    title: t.title,
+    place: t.place,
+    heroImg: t.heroImg,
+    details: t.details ? { duration: t.details.duration, pricePerPerson: t.details.pricePerPerson } : {},
+  });
+  const queries = [place, place.split(/\s+/)[0]].filter((q, i, a) => q && a.indexOf(q) === i);
+  const found = new Map();
+  for (const q of queries) {
+    try {
+      const res = await fetch(`${API_BASE}/api/tour/search?q=${encodeURIComponent(q)}&limit=${limit + 4}`, {
+        next: { revalidate: 600 },
+      });
+      if (!res.ok) continue;
+      const json = await res.json();
+      const items = json?.data?.items || json?.data || [];
+      for (const t of Array.isArray(items) ? items : []) {
+        if (t?.slug && t.slug !== apiTour.slug && !found.has(t.slug)) found.set(t.slug, pick(t));
+      }
+    } catch {
+      // similar tours are optional
+    }
+    if (found.size >= limit) break;
+  }
+  return [...found.values()].slice(0, limit);
+}
+
 export async function getSearchTours(params = {}) {
   const qs = new URLSearchParams();
 

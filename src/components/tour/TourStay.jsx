@@ -9,8 +9,8 @@ export default function TourStays({ stays }) {
         key={i}
         className={`h-4 w-4 ${
           i < Math.floor(rating)
-            ? "text-yellow-400 fill-yellow-400"
-            : "text-gray-300"
+            ? "fill-amber-400 text-amber-400"
+            : "text-muted-foreground/40"
         }`}
       />
     ));
@@ -18,13 +18,13 @@ export default function TourStays({ stays }) {
 
   return (
     <div className="space-y-6 mb-6">
-      <h2 className="font-heading text-2xl font-bold mb-6 tracking-tight">Where You&apos;ll Stay</h2>
+      <h2 className="font-heading text-2xl font-semibold mb-6 tracking-tight">Where You&apos;ll Stay</h2>
 
       <div className="space-y-6">
         {stays.map((stay, index) => (
           <Card
             key={index}
-            className="border border-card-border border-gray-100 p-0 my-3"
+            className="border border-card-border border-border p-0 my-3"
           >
             <CardContent className="p-6">
               <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-6">

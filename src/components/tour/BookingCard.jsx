@@ -408,12 +408,6 @@ export default function BookingCard({
       const partialAmount =
         selectedPayment === 'partial' ? discountedPartial : null;
 
-      console.log(
-        'Booking Payment Details:',
-        selectedPayment,
-        finalPayable,
-        partialAmount,
-      );
 
       // 2️⃣ CREATE BOOKING (PENDING)
       const bookingRes = await fetch(
@@ -445,7 +439,6 @@ export default function BookingCard({
       );
 
       const bookingData = await bookingRes.json();
-      console.log('Booking Response:', bookingData);
 
       if (!bookingData?.success) {
         if (isAuthErrorResponse(bookingRes.status, bookingData?.message)) {
@@ -464,7 +457,6 @@ export default function BookingCard({
         paymentMode: selectedPayment,
       });
 
-      console.log('Razorpay Order:', order);
 
       if (!order || !order.id) {
         throw new Error('Razorpay order creation failed');
@@ -491,7 +483,6 @@ export default function BookingCard({
           },
         },
         handler: async function (response) {
-          console.log('Final Payable Amount:', finalPayable);
 
           await verifyAndConfirmBooking({
             bookingId,
@@ -503,7 +494,6 @@ export default function BookingCard({
         },
       };
 
-      console.log('Razorpay Options:', options);
 
       const rzp = new window.Razorpay(options);
       rzp.open();
@@ -561,7 +551,7 @@ export default function BookingCard({
     <>
       <Card className='w-full max-w-2xl shadow-xs border-border'>
         <CardHeader className='flex flex-col gap-1'>
-          <h2 className='text-lg sm:text-xl md:text-2xl font-semibold text-foreground'>
+          <h2 className='font-heading text-xl md:text-2xl font-bold text-foreground tracking-tight'>
             Book Your Journey
           </h2>
           <CardDescription className='text-sm sm:text-base text-muted-foreground'>
@@ -596,7 +586,7 @@ export default function BookingCard({
                   disabled={selectedTab === 'fixed_date'}
                   variant='outline'
                   className={cn(
-                    'w-full justify-start text-left text-muted-foreground hover:text-primary font-normal h-12 border-input hover:bg-gray-100 transition-colors text-sm sm:text-base',
+                    'w-full justify-start text-left text-muted-foreground hover:text-primary font-normal h-12 border-input hover:bg-muted transition-colors text-sm sm:text-base',
                     !dateRange && 'text-muted-foreground',
                   )}>
                   <CalendarIcon className='mr-2 h-4 w-4 text-primary  ' />
@@ -627,9 +617,9 @@ export default function BookingCard({
                   className='pointer-events-auto'
                   classNames={{
                     day_selected:
-                      'bg-primary  text-white hover:bg-gray-100  focus:bg-primary ',
+                      'bg-primary  text-white hover:bg-muted  focus:bg-primary ',
                     day_today: 'border border-primary ',
-                    day: 'hover:bg-orange-100',
+                    day: 'hover:bg-primary/10',
                   }}
                 />
               </PopoverContent>
@@ -646,7 +636,7 @@ export default function BookingCard({
               id='guests'
               variant='outline'
               onClick={() => setShowGuestDetails(!showGuestDetails)}
-              className='w-full  justify-start text-left font-normal text-muted-foreground hover:text-primary h-12 border-input hover:bg-gray-100 transition-colors text-sm sm:text-base'>
+              className='w-full  justify-start text-left font-normal text-muted-foreground hover:text-primary h-12 border-input hover:bg-muted transition-colors text-sm sm:text-base'>
               <Users className='mr-2 h-4 w-4 text-primary ' />
               {totalGuests} {totalGuests === 1 ? 'Guest' : 'Guests'}
             </Button>
@@ -669,7 +659,7 @@ export default function BookingCard({
                       variant='outline'
                       onClick={() => decrement('adults')}
                       disabled={guests.adults <= 1}
-                      className='h-8 w-8 sm:h-9 sm:w-9 rounded-full border-input hover:bg-gray-100'>
+                      className='h-8 w-8 sm:h-9 sm:w-9 rounded-full border-input hover:bg-muted'>
                       <Minus className='h-4 w-4 text-primary ' />
                     </Button>
                     <span className='w-6 sm:w-8 text-center font-medium text-foreground text-sm sm:text-base'>
@@ -680,7 +670,7 @@ export default function BookingCard({
                       variant='outline'
                       onClick={() => increment('adults')}
                       disabled={guests.adults >= 10}
-                      className='h-8 w-8 sm:h-9 sm:w-9 rounded-full border-input hover:bg-gray-100'>
+                      className='h-8 w-8 sm:h-9 sm:w-9 rounded-full border-input hover:bg-muted'>
                       <Plus className='h-4 w-4 text-primary ' />
                     </Button>
                   </div>
@@ -702,7 +692,7 @@ export default function BookingCard({
                       variant='outline'
                       onClick={() => decrement('children')}
                       disabled={guests.children <= 0}
-                      className='h-8 w-8 sm:h-9 sm:w-9 rounded-full border-input hover:bg-gray-100'>
+                      className='h-8 w-8 sm:h-9 sm:w-9 rounded-full border-input hover:bg-muted'>
                       <Minus className='h-4 w-4 text-primary ' />
                     </Button>
                     <span className='w-6 sm:w-8 text-center font-medium text-foreground text-sm sm:text-base'>
@@ -713,7 +703,7 @@ export default function BookingCard({
                       variant='outline'
                       onClick={() => increment('children')}
                       disabled={guests.children >= 10}
-                      className='h-8 w-8 sm:h-9 sm:w-9 rounded-full border-input hover:bg-gray-100'>
+                      className='h-8 w-8 sm:h-9 sm:w-9 rounded-full border-input hover:bg-muted'>
                       <Plus className='h-4 w-4 text-primary ' />
                     </Button>
                   </div>

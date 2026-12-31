@@ -14,7 +14,7 @@ export default function FlyersClient({ initialData, limit }) {
     useInfiniteQuery({
       queryKey: ['flyers', limit],
       queryFn: async ({ pageParam = 1 }) => {
-        const res = await client.get('/flyer', {
+        const res = await client.get('/flyers', {
           params: { page: pageParam, limit },
         });
         return res.data.data; // MUST match initialData shape
@@ -63,15 +63,15 @@ export default function FlyersClient({ initialData, limit }) {
         <Image
           src={'/hero/flyers.jpeg'}
           alt='Flyers hero'
-          fill
+          fill sizes="100vw"
           className='object-cover'
           priority
         />
         <div className='relative z-20 text-center px-4 text-white'>
-          <h1 className='font-heading text-3xl md:text-5xl font-bold mb-4 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
+          <h1 className='font-heading text-4xl md:text-6xl font-bold text-white mb-4 italic tracking-wide drop-shadow-[0_2px_20px_rgba(0,0,0,0.8)]'>
             Promotional Flyers
           </h1>
-          <p className='text-base md:text-lg text-gray-300 max-w-2xl mx-auto'>
+          <p className='text-base md:text-lg text-white/85 max-w-2xl mx-auto'>
             Explore our latest travel packages and special offers
           </p>
         </div>
@@ -88,11 +88,20 @@ export default function FlyersClient({ initialData, limit }) {
         {/* Infinite Scroll Sentinel */}
         <div className='mt-6 flex justify-center'>
           {isFetchingNextPage ? (
-            <div className='text-sm text-gray-500'>Loading more...</div>
+            <div className='text-sm text-muted-foreground'>Loading more...</div>
           ) : hasNextPage ? (
             <div ref={sentinelRef} className='h-10 w-full' />
           ) : (
-            <div className='text-sm text-gray-400'>No more flyers.</div>
+            flyers?.length ? (
+              <div className='text-sm text-muted-foreground'>No more flyers.</div>
+            ) : (
+              <div className='text-center text-muted-foreground py-10'>
+                <p>No offers right now. Check back soon!</p>
+                <a href='/contact' className='text-primary underline mt-2 inline-block'>
+                  Ask us for a custom package
+                </a>
+              </div>
+            )
           )}
         </div>
       </section>

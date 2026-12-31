@@ -66,13 +66,13 @@ export default function FeaturedTours({ tours, groups = [], groupToursByTag = {}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6 }}
           viewport={{ once: true, amount: 0.3 }}
           className='text-center mb-16'>
           <p className='text-primary font-semibold mb-2 uppercase tracking-wider'>
             Featured Tours
           </p>
-          <h2 className='font-heading text-4xl md:text-5xl font-bold mb-4 italic tracking-wide'>
+          <h2 className='font-heading text-3xl md:text-5xl font-bold mb-4 italic tracking-wide'>
             Popular Tour Packages
           </h2>
           <p className='text-muted-foreground text-lg max-w-2xl mx-auto'>
@@ -83,14 +83,10 @@ export default function FeaturedTours({ tours, groups = [], groupToursByTag = {}
 
         {/* Category Tabs */}
         {groups.length > 0 && (
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <div className="no-scrollbar -mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mb-10 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
             <button
               onClick={() => setActiveTab('all')}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
-                activeTab === 'all'
-                  ? 'bg-primary text-primary-foreground shadow-md'
-                  : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
-              }`}
+              className={`filter-pill shrink-0 whitespace-nowrap ${activeTab === 'all' ? 'filter-pill-active' : ''}`}
             >
               All Tours
             </button>
@@ -98,11 +94,7 @@ export default function FeaturedTours({ tours, groups = [], groupToursByTag = {}
               <button
                 key={g.tag}
                 onClick={() => setActiveTab(g.tag)}
-                className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
-                  activeTab === g.tag
-                    ? 'bg-primary text-primary-foreground shadow-md'
-                    : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'
-                }`}
+                className={`filter-pill shrink-0 whitespace-nowrap ${activeTab === g.tag ? 'filter-pill-active' : ''}`}
               >
                 {g.name || g.tag}
               </button>
@@ -116,9 +108,12 @@ export default function FeaturedTours({ tours, groups = [], groupToursByTag = {}
           variants={containerVariants}
           initial='hidden'
           animate='visible'
-          className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
+          className='no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4'>
           {displayTours.length > 0 ? displayTours.map((tour, idx) => (
-            <motion.div key={tour.id || idx} variants={cardVariants}>
+            <motion.div
+              key={tour.id || idx}
+              variants={cardVariants}
+              className='w-[80%] shrink-0 snap-start sm:w-[45%] md:w-auto'>
               {(() => {
                 const rawPrice = tour.price || tour.details?.pricePerPerson;
                 const priceAvailable = hasPrice(rawPrice);
@@ -129,8 +124,8 @@ export default function FeaturedTours({ tours, groups = [], groupToursByTag = {}
                   seed={tour.slug || tour.title}
                   alt={tour.title}
                   fill
-                  sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
-                  className='object-cover transition-transform duration-700 group-hover:scale-110 z-0'
+                  sizes='(max-width: 768px) 80vw, (max-width: 1200px) 50vw, 25vw'
+                  className='object-cover transition-transform duration-700 group-hover:scale-105 z-0'
                 />
                 
                 <div className='absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10 pointer-events-none' />
@@ -163,13 +158,13 @@ export default function FeaturedTours({ tours, groups = [], groupToursByTag = {}
                     <span className='text-white/30'>|</span>
                     <span className='flex items-center gap-1.5'>
                       <Users className='h-3.5 w-3.5 text-white/60' />
-                      {tour.groupSize || tour.details?.groupSize || 'Any'} Persons
+                      {(() => { const g = String(tour.groupSize || tour.details?.groupSize || 'Any'); return /person|pax|people/i.test(g) ? g : `${g} Persons`; })()}
                     </span>
                   </div>
 
                   <div className='flex items-center justify-between mt-auto'>
                     <div className='flex items-center gap-1.5 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-white backdrop-blur-md'>
-                      <Star className='h-3 w-3 fill-yellow-400 text-yellow-400' />
+                      <Star className='h-3 w-3 fill-amber-400 text-amber-400' />
                       <span className='text-xs font-medium'>
                         {tour.rating || 'New'}
                       </span>
@@ -177,7 +172,7 @@ export default function FeaturedTours({ tours, groups = [], groupToursByTag = {}
 
                     <Button
                       onClick={() => router.push(`/tour/${tour.slug}`)}
-                      className='rounded-full px-5 h-9 bg-[#3b6f6f] hover:bg-[#2c5252] text-white border-none shadow-md text-xs font-medium tracking-wide transition-colors'>
+                      className='rounded-full px-5 h-9 bg-primary hover:bg-primary/90 text-white border-none shadow-md text-xs font-medium tracking-wide transition-colors'>
                       Explore
                       <ArrowUpRight className='ml-1.5 h-3.5 w-3.5' />
                     </Button>
@@ -188,7 +183,7 @@ export default function FeaturedTours({ tours, groups = [], groupToursByTag = {}
               })()}
             </motion.div>
           )) : (
-            <div className="col-span-full py-10 text-center text-muted-foreground">
+            <div className="col-span-full w-full shrink-0 py-10 text-center text-muted-foreground">
               No tours currently available in this category.
             </div>
           )}
@@ -198,7 +193,7 @@ export default function FeaturedTours({ tours, groups = [], groupToursByTag = {}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6, delay: 0.3 }}
           viewport={{ once: true }}
           className='text-center mt-12'>
           <Button

@@ -6,13 +6,33 @@ import {
   DialogClose,
   DialogContent,
   DialogTitle,
-  DialogTrigger,
 } from "../ui/dialog";
-import { ChevronLeft, ChevronRight, X, Expand } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Grid2x2, Images } from "lucide-react";
 import SafeImage from "@/components/common/SafeImage";
 
 const FALLBACK =
   "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop";
+
+function Tile({ src, i, total, onOpen, className = "", sizes }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(i)}
+      aria-label={`Open photo ${i + 1} of ${total}`}
+      data-testid={i === 0 ? "image-main" : `image-thumbnail-${i}`}
+      className={`group relative overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${className}`}>
+      <SafeImage
+        src={src}
+        seed={`gallery-${i}-${src}`}
+        alt={`Tour photo ${i + 1}`}
+        fill
+        className="object-cover transition-transform duration-500 group-hover:scale-105"
+        sizes={sizes}
+      />
+      <span className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/15" />
+    </button>
+  );
+}
 
 export default function ImageGallery({ images = [] }) {
   const safeImages = useMemo(
@@ -43,154 +63,83 @@ export default function ImageGallery({ images = [] }) {
     [safeImages.length]
   );
 
-  const mainImage = safeImages[0];
-  const sideImages = safeImages.slice(1, 4); // up to 3
-  const sideRows = Math.max(1, sideImages.length);
+  const tiles = safeImages.slice(0, 5);
+  const extra = safeImages.length - tiles.length;
+  // Mosaic: big first photo, the rest share the right half
+  const span = (i) => {
+    const side = tiles.length - 1;
+    if (i === 0) return side === 0 ? "col-span-4 row-span-2" : "col-span-2 row-span-2";
+    if (side === 1) return "col-span-2 row-span-2";
+    if (side === 2) return "col-span-2";
+    if (side === 3) return i === 1 ? "col-span-2" : "";
+    return "";
+  };
+
 
   return (
     <>
-      {/* Mobile */}
-      <div className="grid gap-2 sm:gap-3 mb-6">
-        <div className="block sm:hidden">
-          <div
-            className="group cursor-pointer relative overflow-hidden rounded-2xl h-[250px]"
-            onClick={() => openModal(0)}
-            data-testid="image-main"
-          >
-            <SafeImage
-              src={mainImage}
-              seed={`gallery-main-${mainImage}`}
-              alt="Main tour image"
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <Button
-              size="icon"
-              className="absolute bottom-3 right-3 bg-white/90 hover:bg-white text-gray-900 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            >
-              <Expand className="h-4 w-4" />
-            </Button>
-          </div>
-
-          {sideImages.length > 0 && (
-            <div className="grid grid-cols-3 gap-2 mt-2">
-              {sideImages.map((img, index) => (
-                <div
-                  key={index + 1}
-                  className="group cursor-pointer relative overflow-hidden rounded-lg h-[80px]"
-                  onClick={() => openModal(index + 1)}
-                  data-testid={`image-thumbnail-${index + 1}`}
-                >
-                  <SafeImage
-                    src={img}
-                    seed={`gallery-mobile-${index}-${img}`}
-                    alt={`Tour image ${index + 2}`}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="33vw"
-                  />
-                  {index === 2 && safeImages.length > 4 && (
-                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                      <span className="text-white font-medium text-xs sm:text-base">
-                        View all images
-                      </span>
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-              ))}
-            </div>
-          )}
+      <div className="mb-5 flex items-end justify-between gap-3">
+        <div>
+          <h2 className="font-heading text-2xl font-semibold tracking-tight">Photo Gallery</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {safeImages.length} {safeImages.length === 1 ? "photo" : "photos"} from this trip
+          </p>
         </div>
-
-        {/* Desktop */}
-        <div className="hidden sm:grid grid-cols-12 gap-3 h-[400px] md:h-[500px]">
-          {/* Left: main image */}
-          <div
-            className="col-span-7 h-full group cursor-pointer relative overflow-hidden rounded-2xl"
+        {safeImages.length > 1 && (
+          <button
+            type="button"
             onClick={() => openModal(0)}
-            data-testid="image-main"
-          >
-            <SafeImage
-              src={mainImage}
-              seed={`gallery-desktop-main-${mainImage}`}
-              alt="Main tour image"
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-              sizes="(max-width: 640px) 100vw, 60vw"
-            />
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-primary/40 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30">
+            <Grid2x2 className="h-3.5 w-3.5" />
+            Show all photos
+          </button>
+        )}
+      </div>
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <Button
-              size="icon"
-              className="absolute bottom-4 right-4 bg-white/90 hover:bg-white text-gray-900 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            >
-              <Expand className="h-4 w-4" />
-            </Button>
+      {/* Phones: swipeable strip */}
+      <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 sm:hidden">
+        {safeImages.map((src, i) => (
+          <div key={i} className="relative h-60 w-[85%] shrink-0 snap-start overflow-hidden rounded-xl">
+            <Tile src={src} i={i} total={safeImages.length} onOpen={openModal} className="absolute inset-0 h-full w-full" sizes="85vw" />
+            <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+              {i + 1} / {safeImages.length}
+            </span>
           </div>
+        ))}
+      </div>
 
-          {/* Right: nested grid with equal rows (more robust on Windows) */}
-          <div
-            className="col-span-5 grid gap-3 h-full overflow-hidden"
-            style={{
-              gridTemplateRows: `repeat(${Math.min(
-                3,
-                sideRows
-              )}, minmax(0, 1fr))`,
-            }}
-          >
-            {sideImages.map((img, index) => (
-              <div
-                key={index + 1}
-                className="group cursor-pointer relative overflow-hidden rounded-xl"
-                onClick={() => openModal(index + 1)}
-                data-testid={`image-thumbnail-${index + 1}`}
-              >
-                <SafeImage
-                  src={img}
-                  seed={`gallery-desktop-${index}-${img}`}
-                  alt={`Tour image ${index + 2}`}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 640px) 33vw, 20vw"
-                />
-
-                {index === 2 && safeImages.length > 4 && (
-                  <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                    <span className="text-white font-medium text-sm sm:text-base">
-                      View all images
-                    </span>
-                  </div>
-                )}
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <Button
-                  size="icon"
-                  className="absolute bottom-3 right-3 bg-white/90 hover:bg-white text-gray-900 rounded-full h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                >
-                  <Expand className="h-3 w-3" />
-                </Button>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* Tablet and up: mosaic */}
+      <div className="relative hidden h-[380px] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-2xl sm:grid lg:h-[420px]">
+        {tiles.map((src, i) => (
+          <Tile
+            key={i}
+            src={src}
+            i={i}
+            total={safeImages.length}
+            onOpen={openModal}
+            className={span(i)}
+            sizes={i === 0 ? "(max-width: 1024px) 50vw, 35vw" : "(max-width: 1024px) 25vw, 18vw"}
+          />
+        ))}
+        {extra > 0 && (
+          <button
+            type="button"
+            onClick={() => openModal(tiles.length)}
+            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-2 text-xs font-semibold text-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-white">
+            <Images className="h-3.5 w-3.5 text-primary" />+{extra} more
+          </button>
+        )}
       </div>
 
       {/* Modal */}
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogTrigger asChild>
-          <Button
-            size="icon"
-            className="absolute bottom-3 right-3 bg-white/90 hover:bg-white text-gray-900 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          >
-            <Expand className="h-4 w-4" />
-          </Button>
-        </DialogTrigger>
-
-        <DialogContent className=" fixed z-[9999] p-0 bg-black border-0 w-screen h-[100dvh] max-w-none sm:max-w-none rounded-none transform-none overflow-hidden  ">
+        <DialogContent
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") nextImage();
+            if (e.key === "ArrowLeft") prevImage();
+          }}
+          className=" fixed z-[9999] p-0 bg-black border-0 w-screen h-[100dvh] max-w-none sm:max-w-none rounded-none transform-none overflow-hidden  ">
           <DialogTitle className="sr-only">View full image</DialogTitle>
           <div className="relative w-full h-full flex items-center justify-center">
             {/* Close button (uses DialogClose) */}
@@ -233,8 +182,25 @@ export default function ImageGallery({ images = [] }) {
             )}
 
             {safeImages.length > 1 && (
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-50 bg-white/10 backdrop-blur-sm text-white px-4 py-2 rounded-full">
-                {currentIndex + 1} / {safeImages.length}
+              <div className="absolute inset-x-0 bottom-5 z-50 flex flex-col items-center gap-3 px-4">
+                <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                  {currentIndex + 1} / {safeImages.length}
+                </span>
+                <div className="no-scrollbar flex max-w-full gap-2 overflow-x-auto">
+                  {safeImages.map((src, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setCurrentIndex(i)}
+                      aria-label={`Show photo ${i + 1}`}
+                      aria-current={i === currentIndex ? "true" : undefined}
+                      className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-md ring-2 transition-opacity ${
+                        i === currentIndex ? "opacity-100 ring-white" : "opacity-50 ring-transparent hover:opacity-80"
+                      }`}>
+                      <SafeImage src={src} seed={`thumb-${i}-${src}`} alt="" fill className="object-cover" sizes="64px" />
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
 
@@ -245,7 +211,7 @@ export default function ImageGallery({ images = [] }) {
                 alt={`Tour image ${currentIndex + 1}`}
                 width={1200}
                 height={800}
-                className="max-w-[90vw] max-h-[90vh] object-contain"
+                className="max-h-[78vh] max-w-[90vw] object-contain"
                 data-testid="image-modal"
               />
             )}
